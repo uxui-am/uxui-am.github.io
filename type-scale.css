@@ -31,3 +31,7 @@
 
 /* Desktop-only manual line breaks */
 @media (max-width:820px){br.dbr{display:none}}
+
+/* Logo: 56px desktop, 48px mobile (was 40) */
+@media (min-width:821px){img[src*="am-logo"]:not([src*="mobile"]){width:56px!important;height:56px!important}}
+@media (max-width:820px){img[src*="am-logo"],.mm-bar-logo img{width:48px!important;height:48px!important}}
