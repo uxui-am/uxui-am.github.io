@@ -1942,6 +1942,7 @@ a:hover .arr-n,button:hover .arr-n{animation:arN .55s cubic-bezier(.22,1,.36,1)!
 .projects .kicker--top{transition-duration:.25s;transition-delay:0s}
 .projects .kicker--top .sel{transition:background-size .3s ease,color .2s ease}
 .projects__more .more-btn[hidden]{display:none!important}
+.projects__more .more-btn:disabled{pointer-events:none;cursor:default}
 @media(max-width:820px){.do{padding-top:54px!important}}
 @media(max-width:820px){.cs-lab{font-size:1em!important;color:#C4C6CB;white-space:normal}}
 /* Let selected services flow as text; anchor the menu to the whole sentence. */
@@ -2238,7 +2239,7 @@ window.scrollTo(0,0);addEventListener('load',function(){if(!location.hash)window
     </article>
   </div>
   </div>
-  <div class="projects__more" data-r style="--d:.4s"><button type="button" class="more-btn morph" data-ar="→" aria-expanded="false"><span class="lbl"><span class="more-btn__t">More</span> <span class="ar">→</span></span></button></div>
+  <div class="projects__more" data-r style="--d:.4s"><button type="button" class="more-btn morph" disabled><span class="lbl"><span class="more-btn__t">More coming soon</span></span></button></div>
 </section>
 
 <div class="hold hold--long" aria-hidden="true"></div>
@@ -2524,7 +2525,7 @@ window.scrollTo(0,0);addEventListener('load',function(){if(!location.hash)window
 </script>
 <script>
 // More: slide the latest-projects row to reveal the 4th card, and back
-(function(){var s=document.querySelector('.projects'),b=s&&s.querySelector('.more-btn');if(!b)return;
+(function(){var s=document.querySelector('.projects'),b=s&&s.querySelector('.more-btn');if(!b||b.disabled)return;
   var view=s.querySelector('.cases-view'),track=s.querySelector('.cases'),drag=null,suppress=false;
   function desktop(){return matchMedia('(min-width:1101px)').matches}
   function set(end){s.classList.toggle('shifted',end);b.setAttribute('aria-expanded',String(end));b.hidden=end&&!desktop();b.querySelector('.more-btn__t').textContent=end&&desktop()?'Back':'More';b.querySelector('.ar').textContent=end&&desktop()?'←':'→'}
