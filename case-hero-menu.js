@@ -23,8 +23,68 @@ async function loadProjects() {
     }
   });
   projects.querySelectorAll('[id]').forEach(element => element.removeAttribute('id'));
-  projectPanel.replaceChildren(projects);
+  // Home cards carry the homepage reveal attribute; on case pages `.reveal-on [data-r]` keeps them at opacity 0.
+  projects.querySelectorAll('[data-r]').forEach(element => element.removeAttribute('data-r'));
+  // Mark the case the visitor is on (system status: you are here).
+  const pageKey = location.pathname.includes('/breeze') ? 'breeze' : location.pathname.includes('/hoss') ? 'hoss' : '';
+  projects.querySelectorAll('article').forEach(card => {
+    const title = (card.querySelector('.case__tl, .case__t')?.textContent || '').trim().toLowerCase();
+    if (pageKey && title.startsWith(pageKey)) {
+      card.classList.add('is-current');
+      card.insertAdjacentHTML('afterbegin', '<span class="cpm-here">Current case <span aria-hidden="true">&#8595;</span></span>');
+    }
+  });
+  const foot = document.createElement('div');
+  foot.className = 'cpm-foot';
+  foot.innerHTML = '<span class="cpm-soon-note">More projects coming soon</span>';
+  projectPanel.replaceChildren(closeButton, projects, foot);
 }
+
+// Close button, page scrim, outside click / Esc (big menu behaves like a modal dropdown).
+const closeButton = document.createElement('button');
+closeButton.type = 'button';
+closeButton.className = 'cpm-close';
+closeButton.setAttribute('aria-label', 'Close projects');
+closeButton.innerHTML = '<i></i><i></i>';
+closeButton.addEventListener('click', event => {
+  event.preventDefault();
+  closeMenu(true);
+});
+projectPanel.prepend(closeButton);
+const scrim = document.createElement('div');
+scrim.className = 'cpm-scrim';
+scrim.setAttribute('aria-hidden', 'true');
+document.body.appendChild(scrim);
+scrim.addEventListener('click', () => closeMenu());
+
+// One smooth motion: fade + small slide in on open, quicker fade out on close.
+const summary = projectMenu.querySelector('summary');
+if (!summary.querySelector('.case-tool-arrow')) summary.insertAdjacentHTML('beforeend', ' <span class="case-tool-arrow cpm-arrow" aria-hidden="true"><span class="case-nav-arrow-glyph">&#8595;</span></span>');
+let closeTimer;
+function closeMenu(returnFocus) {
+  if (!projectMenu.open || document.documentElement.classList.contains('cpm-closing')) return;
+  const done = () => {
+    document.documentElement.classList.remove('cpm-closing');
+    projectMenu.open = false;
+    if (returnFocus) summary.focus();
+  };
+  if (reducedMotion.matches) { done(); return; }
+  document.documentElement.classList.add('cpm-closing');
+  clearTimeout(closeTimer);
+  closeTimer = setTimeout(done, 160);
+}
+summary.addEventListener('click', event => {
+  if (projectMenu.open) { event.preventDefault(); closeMenu(); }
+});
+projectMenu.addEventListener('toggle', () => {
+  // Width of the page without the scrollbar (measured before the scroll lock), so the full-width panel does not jump.
+  if (projectMenu.open) document.documentElement.style.setProperty('--cpm-vw', document.documentElement.clientWidth + 'px');
+  document.documentElement.classList.toggle('cpm-open', projectMenu.open);
+  // Variant B: the panel fills the screen below the menu bar.
+  if (projectMenu.open) requestAnimationFrame(() => {
+    projectPanel.style.setProperty('--cpm-top', Math.max(0, Math.round(projectPanel.getBoundingClientRect().top)) + 'px');
+  });
+});
 
 function syncVideos() {
   projectPanel.querySelectorAll('video').forEach(video => {
@@ -45,13 +105,12 @@ projectMenu.addEventListener('toggle', () => {
 });
 
 document.addEventListener('click', event => {
-  if (!projectMenu.contains(event.target)) projectMenu.open = false;
+  if (!projectMenu.contains(event.target)) closeMenu();
 });
 
 document.addEventListener('keydown', event => {
   if (event.key === 'Escape' && projectMenu.open) {
-    projectMenu.open = false;
-    projectMenu.querySelector('summary').focus();
+    closeMenu(true);
   }
 });
 
