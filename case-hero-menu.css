@@ -56,8 +56,8 @@ html.cpm-open .hero .top::before{content:"";position:absolute;left:calc(50% - va
   .hero .top .case-project-panel{left:calc(50% - var(--cpm-vw,100vw)/2)!important;right:auto!important;width:var(--cpm-vw,100vw)}
   .fixed-header .case-project-panel{position:absolute;top:100%;left:0;right:0}
   .case-project-panel::after{content:"";position:absolute;left:0;right:0;top:calc(100% + 1px);height:200vh;background:rgba(16,17,20,.88);pointer-events:none}
-  .cpm-close{position:absolute;top:12px;right:var(--cpm-pad);width:40px;height:40px;padding:0;border:0;background:transparent;color:#95979C;cursor:pointer;z-index:2}
-  .cpm-close i{position:absolute;left:11px;top:19px;width:18px;height:2px;border-radius:2px;background:currentColor}
+  .cpm-close{position:absolute;top:-57px;right:40px;width:48px;height:48px;padding:0;border:0;background:transparent;color:#95979C;cursor:pointer;z-index:50}
+  .cpm-close i{position:absolute;left:10px;top:23px;width:28px;height:2px;border-radius:2px;background:currentColor}
   .cpm-close i:nth-child(1){transform:rotate(45deg)}
   .cpm-close i:nth-child(2){transform:rotate(-45deg)}
   .cpm-close:hover,.cpm-close:focus-visible{color:#fff;outline:none}
@@ -87,7 +87,7 @@ html.cpm-closing .case-project-menu summary .cpm-arrow{transform:none}
 .case-project-panel .case__lab{color:#73767C!important}
 /* Current case is dimmed (no hover change), the others stay bright */
 .case-project-panel .case.is-current{position:relative}
-.case-project-panel .case.is-current > *:not(.cpm-here){opacity:.5}
+.case-project-panel .case.is-current{background:#1C1D22;box-shadow:0 0 0 16px #1C1D22;border-radius:2px}
 .case-project-panel .cpm-here{position:absolute;top:-4px;right:0;z-index:2;display:inline-flex;align-items:center;justify-content:center;gap:6px;height:24px;padding:0 10px;border-radius:999px;background:#fff;color:#101114;font:400 11px/1 Onest,sans-serif;letter-spacing:.03em;text-transform:uppercase}
 .case-project-panel .cpm-here span{font:600 11px/1 Fustat,sans-serif}
 /* Variant B: full screen below the menu bar, content centred vertically, page scroll locked */

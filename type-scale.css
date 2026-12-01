@@ -33,8 +33,8 @@
 @media (max-width:820px){br.dbr{display:none}}
 
 /* Logo on the home page only: 56px desktop, 48px mobile (case pages keep 40) */
-@media (min-width:821px){.hero-logo img{width:56px!important;height:56px!important}}
-@media (max-width:820px){.hero-logo img,body:has(.hero-logo) .mm-bar-logo img{width:48px!important;height:48px!important}}
+@media (min-width:821px){.hero-logo img{width:56px!important;height:auto!important}}
+@media (max-width:820px){.hero-logo img{width:48px!important;height:auto!important}body:has(.hero-logo) .mm-bar-logo img{width:48px!important;height:48px!important}}
 /* Quiet, informational "More coming soon" (disabled) */
 .projects .projects__more .more-btn.morph:disabled,.projects .projects__more .more-btn:disabled{box-shadow:inset 0 0 0 1px #3D3E44!important;color:#95979C!important;background:transparent!important}
 .projects .projects__more .more-btn:disabled::before,.projects .projects__more .more-btn:disabled::after{display:none!important}
