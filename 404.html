@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Page not found | Alina Matiushyna</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400;500;600;700&family=Onest:wght@300;400;600&family=Fraunces:ital,opsz,wght@1,9..144,400..700&family=Fustat:wght@400;600;700&display=swap">
+<style>
+:root{--ink:#101114;--muted:#73767C;--line:#E4E5E8;--accent:#E11D2E;--side:clamp(16px,2.78vw,64px)}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:#fff;color:var(--ink);font-family:"Onest",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;display:flex;flex-direction:column;overflow-x:hidden}
+header,main,footer{padding:0 var(--side)}
+header{display:flex;justify-content:space-between;align-items:center;height:72px;border-bottom:1px solid var(--line)}
+.name img{display:block}
+.name{font-family:"Gabarito",sans-serif;font-weight:600;font-size:16px;text-transform:uppercase;color:var(--ink);text-decoration:none;letter-spacing:.01em}
+main{position:relative;flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding-top:48px;padding-bottom:48px}
+.code,h1{font-family:"Gabarito","Onest",Helvetica,Arial,sans-serif;font-weight:700;letter-spacing:-.055em;text-transform:uppercase;color:var(--ink);max-width:none}
+.code{font-size:clamp(96px,16vw,240px);line-height:.86;margin:0}
+.code .red,.code .red .fi,.code .red .fo{color:var(--accent)}
+h1{font-size:clamp(44px,7vw,120px);line-height:.86;margin:28px 0 24px}
+.ln{display:block;perspective:600px}
+.fl-w{white-space:nowrap}
+.fl-ch{display:inline-block;position:relative;transform-style:preserve-3d}
+.fl-ch .fo,.fl-ch .fi{display:inline-block;transform-origin:50% 50% -.4em;backface-visibility:hidden}
+.fl-ch .fo{position:absolute;left:0;top:0;opacity:0}
+.fl-ch.flip .fo{animation:flOut .65s cubic-bezier(.65,0,.35,1) var(--fd,0ms) both}
+.fl-ch.flip .fi{animation:flIn .65s cubic-bezier(.65,0,.35,1) var(--fd,0ms) both,flRedB 1.5s ease var(--fd,0ms) both}
+.fl-ch.red.flip .fi{animation:flIn .65s cubic-bezier(.65,0,.35,1) var(--fd,0ms) both}
+@keyframes flOut{from{transform:none;opacity:1}to{transform:translateY(-.2em) rotateX(90deg);opacity:0}}
+@keyframes flIn{from{transform:translateY(.2em) rotateX(-90deg);opacity:0}to{transform:none;opacity:1}}
+@keyframes flRedB{0%,45%{color:var(--accent)}100%{color:var(--ink)}}
+@media (prefers-reduced-motion:reduce){.fl-ch.flip .fo,.fl-ch.flip .fi{animation:none}}
+p{color:var(--muted);font-size:clamp(16px,1.3vw,20px);line-height:1.45;margin:0 0 40px;max-width:none}
+.links{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.btn{display:inline-flex;align-items:center;gap:10px;height:52px;padding:0 24px;border-radius:999px;font-family:"Gabarito",sans-serif;font-weight:500;font-size:16px;text-transform:uppercase;text-decoration:none;border:1px solid var(--ink);color:var(--ink);transition:background .2s,color .2s}
+.btn.primary{background:var(--ink);color:#fff;border-color:var(--ink)}
+.btn:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.ar{font-family:"Fustat","Onest",Helvetica,Arial,sans-serif;font-weight:600;display:inline-block}
+@keyframes arNE{0%{transform:none;opacity:1}45%{transform:translate(.55em,-.55em);opacity:0}46%{transform:translate(-.55em,.55em);opacity:0}100%{transform:none;opacity:1}}
+@keyframes arS{0%{transform:none;opacity:1}45%{transform:translateY(.6em);opacity:0}46%{transform:translateY(-.6em);opacity:0}100%{transform:none;opacity:1}}
+@keyframes arE{0%{transform:none;opacity:1}45%{transform:translateX(.6em);opacity:0}46%{transform:translateX(-.6em);opacity:0}100%{transform:none;opacity:1}}
+a:hover .arr-ne{animation:arNE .55s cubic-bezier(.22,1,.36,1)}
+a:hover .arr-s{animation:arS .55s cubic-bezier(.22,1,.36,1)}
+a:hover .arr-e{animation:arE .55s cubic-bezier(.22,1,.36,1)}
+@media (prefers-reduced-motion:reduce){.ar{animation:none!important}}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:0 var(--side) 24px}
+.soc{display:flex;gap:4px;margin-left:-18px}
+.cv{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 16px;margin-right:-16px;border-radius:999px;font:600 16px/1 "Gabarito","Onest",Helvetica,Arial,sans-serif;text-transform:uppercase;color:var(--ink);text-decoration:none;transition:background .2s,color .2s}
+.cv:hover,.cv:focus-visible{background:var(--accent);color:#fff}
+.xlink{display:inline-flex;align-items:center;gap:.35em;padding:12px 22px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--ink);color:var(--ink);text-decoration:none;font:600 15px "Gabarito",sans-serif;text-transform:uppercase;transition:background .25s,color .25s}
+.xlink:hover{background:var(--ink);color:#fff}
+.talk{padding:14px 24px;border-radius:999px;background:var(--ink);color:#fff;text-decoration:none;font:600 15px "Gabarito",sans-serif;text-transform:uppercase;transition:background .25s}
+.talk:hover{background:var(--accent)}
+.sl{display:inline-flex;align-items:center;gap:.35em;height:48px;padding:0 18px;border-radius:999px;font:500 16px/1 "Gabarito","Onest",Helvetica,Arial,sans-serif;text-transform:uppercase;color:var(--ink);text-decoration:none;white-space:nowrap;transition:background-color .25s,color .25s}
+.sl .ar{font-weight:500}
+.sl.git .ar{margin-left:.15em}
+.sl:hover,.sl:focus-visible{background:var(--accent);color:#fff}
+.sl.git{margin-right:-18px}
+.sl.git:hover,.sl.git:focus-visible{background:var(--accent)}
+@media (max-width:820px){.sl{font-size:13px;height:40px;padding:0 12px}.soc{margin-left:-12px;gap:0}.sl.git{margin-right:-12px}}
+.cv:focus-visible,.sl:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+footer{height:64px;display:flex;align-items:center;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+@media (prefers-reduced-motion:reduce){.btn{transition:none}}
+.dots{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+header,main,.bar,footer{position:relative;z-index:1}
+@media (max-width:820px){.dots{display:none}}
+/* mobile, as on home: no Dribbble/Behance, one big red Get in touch in the centre */
+@media (max-width:820px){
+  .soc{display:none}
+  main{flex:none;margin-top:auto;padding-top:28px;padding-bottom:0}
+  main p:not(.code){margin-bottom:24px}
+  .bar{flex:none;margin-bottom:auto;padding:12px 0 28px}
+  .btn,.sl.git,.sl.git:hover,.sl.git:focus-visible{height:54px;min-width:220px;justify-content:center;padding:0 32px;font-size:16px;font-weight:600;border-radius:999px;margin:0}
+  footer{justify-content:center}
+  .bar{justify-content:center}
+  .sl.git,.sl.git:hover,.sl.git:focus-visible{height:54px;padding:0 32px;margin:0 auto;background:var(--accent);color:#fff;font-size:16px;font-weight:600}
+}
+</style>
+</head>
+<body>
+<header><a class="name" href="/" aria-label="Alina Matiushyna — home"><img src="https://uxui-am.com/img/am-logo-anim.svg?v=2&amp;play" width="56" height="23" alt="Alina Matiushyna"></a><a class="cv" href="/Alina-Matiushyna-CV.pdf" target="_blank" rel="noopener">CV <span class="ar arr-s" aria-hidden="true">↓</span></a></header>
+<main>
+  <p class="code" aria-hidden="true"><span class="ln" data-split>4<span>0</span>4</span></p>
+  <h1 aria-label="This page doesn’t exist"><span class="ln" data-split aria-hidden="true">This page</span><span class="ln" data-split aria-hidden="true">doesn’t exist</span></h1>
+  <p>The link may be outdated or&nbsp;mistyped.</p>
+  <div class="links"><a class="btn primary" href="/">Back to home <span class="ar arr-ne" aria-hidden="true">↗</span></a></div>
+</main>
+<div class="bar"><nav class="soc" aria-label="Social"><a class="sl" href="https://dribbble.com/AlinaMatiushyna" target="_blank" rel="noopener">Dribbble <span class="ar arr-ne" aria-hidden="true">↗</span></a><a class="sl" href="https://www.behance.net/AlinaMatiyushyna" target="_blank" rel="noopener">Behance <span class="ar arr-ne" aria-hidden="true">↗</span></a></nav><a class="sl git" href="/#contact"><span class="u">Get in touch</span> <span class="ar arr-ne" aria-hidden="true">↗</span></a></div>
+<footer>© 2026 Alina Matiushyna</footer>
+<script>
+(function(){var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+[].forEach.call(document.querySelectorAll('.code,h1'),function(t){var i=0;
+  [].forEach.call(t.querySelectorAll('[data-split]'),function(l){var h='';
+    [].forEach.call(l.childNodes,function(n){var red=n.nodeType===1;
+      n.textContent.split(' ').forEach(function(w,k){if(k)h+=' ';h+='<span class="fl-w">'+w.split('').map(function(c){return '<span class="fl-ch'+(red?' red':'')+'" style="--fd:'+((i++)*55)+'ms"><span class="fo">'+c+'</span><span class="fi">'+c+'</span></span>'}).join('')+'</span>'})});
+    l.innerHTML=h});
+  if(reduce)return;
+  var cs=t.querySelectorAll('.fl-ch'),busy=false,dur=650+i*55+900;
+  function play(){if(busy)return;busy=true;cs.forEach(function(c){c.classList.remove('flip')});void t.offsetWidth;cs.forEach(function(c){c.classList.add('flip')});setTimeout(function(){busy=false;cs.forEach(function(c){c.classList.remove('flip')})},dur)}
+  t.addEventListener('mouseenter',play);setTimeout(play,t.tagName==='H1'?350:100);
+});})();
+</script>
+<script>
+// dot grid like the home hero: spacing 28, dot 2.5px, dots near the cursor grow, click sends a ring
+(function(){if(!matchMedia('(min-width: 821px)').matches)return;
+  var cv=document.createElement('canvas');cv.className='dots';cv.setAttribute('aria-hidden','true');document.body.insertBefore(cv,document.body.firstChild);
+  var ctx=cv.getContext('2d'),S=28,DS=2.5,REACH=160,STR=.55,COLOR='#ECEDF0',HOT='#B9BDC5';
+  var W,H,dots=[],px=-1e4,py=-1e4,inside=false,rings=[],raf=0,last=0,still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function build(){W=innerWidth;H=innerHeight;var dpr=Math.min(devicePixelRatio||1,2);cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+    var ox=(W%S)/2,oy=(H%S)/2;dots=[];for(var y=oy;y<H+S;y+=S)for(var x=ox;x<W+S;x+=S)dots.push({x:x,y:y,s:1,v:0});draw()}
+  function draw(){ctx.clearRect(0,0,W,H);ctx.fillStyle=COLOR;ctx.beginPath();dots.forEach(function(d){var r=DS/2*d.s;ctx.moveTo(d.x+r,d.y);ctx.arc(d.x,d.y,r,0,6.2832)});ctx.fill();
+    ctx.fillStyle=HOT;dots.forEach(function(e){var a=Math.min(1,Math.max(0,(e.s-1)/1.4));if(a<.02)return;ctx.globalAlpha=a;ctx.beginPath();ctx.arc(e.x,e.y,DS/2*e.s,0,6.2832);ctx.fill()});ctx.globalAlpha=1}
+  function step(t){raf=0;var dt=Math.min(.05,(t-(last||t))/1000);last=t;var busy=false;rings=rings.filter(function(g){g.t+=dt;return g.t<1.4});
+    dots.forEach(function(d){var ts=1;if(inside){var dist=Math.hypot(d.x-px,d.y-py);if(dist<REACH){var f=1-dist/REACH;ts+=f*f*(3-2*f)*2.2*STR}}
+      rings.forEach(function(R){var band=Math.abs(Math.hypot(d.x-R.x,d.y-R.y)-R.t*900);if(band<70){var ff=1-band/70;ts+=ff*ff*1.8*(1-R.t/1.4)*STR}});
+      d.v=(d.v+(ts-d.s)*dt*180)*Math.exp(-dt*11);d.s+=d.v*dt;if(Math.abs(ts-d.s)>.002||Math.abs(d.v)>.002)busy=true});
+    draw();if(busy||rings.length)raf=requestAnimationFrame(step);else last=0}
+  function kick(){if(!raf&&!still)raf=requestAnimationFrame(step)}
+  addEventListener('mousemove',function(e){px=e.clientX;py=e.clientY;inside=true;kick()});
+  document.addEventListener('mouseleave',function(){inside=false;kick()});
+  addEventListener('mousedown',function(e){if(still)return;rings.push({x:e.clientX,y:e.clientY,t:0});kick()});
+  addEventListener('resize',build);build();})();
+</script>
+</body>
+</html>
