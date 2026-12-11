@@ -27,7 +27,7 @@
 <style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
 <link rel="stylesheet" href="mobile-menu.css?v=49">
 <link rel="stylesheet" href="type-scale.css?v=16">
-</head>
+<style>.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}</style></head>
 <body>
 <div class="safari-top-tint" aria-hidden="true"></div>
 <style>
@@ -2167,8 +2167,8 @@ a:hover .arr-n,button:hover .arr-n{animation:arN .55s cubic-bezier(.22,1,.36,1)!
     <p class="ab3__p"><span class="about-process-line">Full design process — from&nbsp;brief to&nbsp;handoff, <span class="about-process-keep">AI-assisted.</span></span><br class="about-process-break"> <span class="about-process-line">Experience in&nbsp;international, <span class="about-process-keep">cross-functional teams.</span></span></p>
     </div>
     <div class="ab3__stats">
-      <div class="istat"><b aria-label="5+"><span class="stat-count" data-count="5" aria-hidden="true"><span class="stat-count-value">5</span></span><sup aria-hidden="true">+</sup></b><span>years in UX/UI design</span></div>
-      <div class="istat"><b aria-label="12+"><span class="stat-count" data-count="12" aria-hidden="true"><span class="stat-count-value">12</span></span><sup aria-hidden="true">+</sup></b><span>years in graphic<br class="mbr"> design</span></div>
+      <div class="istat"><b><span class="sr-only">5+</span><span class="stat-count" data-count="5" aria-hidden="true"><span class="stat-count-value">5</span></span><sup aria-hidden="true">+</sup></b><span>years in UX/UI design</span></div>
+      <div class="istat"><b><span class="sr-only">12+</span><span class="stat-count" data-count="12" aria-hidden="true"><span class="stat-count-value">12</span></span><sup aria-hidden="true">+</sup></b><span>years in graphic<br class="mbr"> design</span></div>
     </div>
   </div>
   <div class="ab3__foot" data-r style="--d:.3s">
@@ -2563,7 +2563,7 @@ a:hover .arr-n,button:hover .arr-n{animation:arN .55s cubic-bezier(.22,1,.36,1)!
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(email||'').trim()))errors.push('email');
     return errors;
   }
-  var nameField=f.querySelector('#cs-name');nameField.setAttribute('aria-required','true');contact.setAttribute('aria-required','true');f.querySelector('.cs-sel__btn').setAttribute('aria-required','true');
+  var nameField=f.querySelector('#cs-name');nameField.setAttribute('aria-required','true');contact.setAttribute('aria-required','true');
   nameField.addEventListener('input',function(){if(nameField.value.trim()){nameField.removeAttribute('aria-invalid');nameField.classList.remove('email-shake','invalid-flash')}});
   var sendButton=f.querySelector('.cs-btn');
   sendButton.addEventListener('click',function(e){if(e.detail===0&&document.activeElement&&document.activeElement.matches('input'))e.preventDefault()});

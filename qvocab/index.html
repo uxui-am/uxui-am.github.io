@@ -660,7 +660,7 @@ html,body{background:#fff}
 <link rel="stylesheet" href="case.css?v=46">
 <script src="case.js?v=5" defer></script>
 
-</head>
+<style id="a11y-contrast">.cs-aside{color:#85888E!important}.cs-sel__btn.ph,.cs-sel__btn.ph .cs-sel__val{color:#8B8E94!important}</style></head>
 <body class="qv-case">
 <div class="safari-top-tint" aria-hidden="true"></div>
 <header class="hero" id="top">
@@ -943,7 +943,7 @@ document.querySelectorAll('.hl2').forEach(function(n){
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(email||'').trim()))errors.push('email');
     return errors;
   }
-  var nameField=f.querySelector('#cs-name');nameField.setAttribute('aria-required','true');contact.setAttribute('aria-required','true');f.querySelector('.cs-sel__btn').setAttribute('aria-required','true');
+  var nameField=f.querySelector('#cs-name');nameField.setAttribute('aria-required','true');contact.setAttribute('aria-required','true');
   nameField.addEventListener('input',function(){if(nameField.value.trim()){nameField.removeAttribute('aria-invalid');nameField.classList.remove('email-shake','invalid-flash')}});
   var sendButton=f.querySelector('.cs-btn');
   var nextCaseButton=document.querySelector('.case-cta__btn');
