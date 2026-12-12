@@ -30,7 +30,9 @@
 <style>.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}</style><style id="explore-buttons">
 #archive .xlinks{gap:12px!important}
 #archive .xlink,#archive .xlink.fx-btn{display:inline-flex;align-items:center;justify-content:center;gap:.4em;height:56px!important;padding:0 28px!important;margin:0!important;border-radius:999px;box-shadow:inset 0 0 0 1.5px var(--ink)!important;background:transparent!important;color:var(--ink)!important;font:600 18px/1 var(--display)!important;text-transform:uppercase;transition:background-color .25s,color .25s!important}
-#archive .xlink:hover,#archive .xlink:focus-visible{background:var(--ink)!important;color:#FFFFFF!important}
+#archive .xlink[href*="behance"]{--hv:#0057FF}
+#archive .xlink[href*="dribbble"]{--hv:#EA4C89}
+#archive .xlink:hover,#archive .xlink:focus-visible{--fx:var(--hv)!important;background:var(--hv)!important;box-shadow:inset 0 0 0 1.5px var(--hv)!important;color:#FFFFFF!important}
 @media (max-width:820px){#archive .xlink,#archive .xlink.fx-btn{height:48px!important;padding:0 20px!important;font-size:16px!important}}
 </style>
 </head>
