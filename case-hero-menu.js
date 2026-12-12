@@ -13,7 +13,7 @@ async function loadProjects() {
   const page = new DOMParser().parseFromString(await response.text(), 'text/html');
   const projects = page.querySelector('#work .cases');
   if (!projects) throw new Error('Latest projects missing');
-  projects.querySelectorAll('.case--extra').forEach(card => card.remove());
+  projects.querySelectorAll('.case--extra, .case--soon').forEach(card => card.remove());
   projects.querySelectorAll('[src], [poster], [href]').forEach(element => {
     for (const name of ['src', 'poster', 'href']) {
       const value = element.getAttribute(name);
