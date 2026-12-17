@@ -142,7 +142,7 @@
       return response.text();
     }).then(function(source){
       var page=new DOMParser().parseFromString(source,'text/html');
-      var rows=Array.from(page.querySelectorAll('#work .cases .case')).map(function(card,index){
+      var rows=Array.from(page.querySelectorAll('#work .cases .case:not([hidden])')).map(function(card,index){
         var heading=card.querySelector('.case__t');
         if(!heading)return null;
         var title=heading.textContent.trim().split(':')[0],link=heading.querySelector('a')||card.querySelector('a.cover');
