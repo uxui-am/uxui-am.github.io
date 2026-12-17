@@ -2236,8 +2236,16 @@ a:hover .arr-n,button:hover .arr-n{animation:arN .55s cubic-bezier(.22,1,.36,1)!
 
     <article class="case case--soon" id="foodathome" data-r style="--d:0.36s">
       <span class="case__lab">Redesign concept</span>
-      <div class="cover">
-        <img src="img/foodathome-cover.webp?v=9" width="1000" height="625" alt="The redesigned Food at Home website on a phone held beside a green embroidered apron" loading="lazy" decoding="async">
+      <div class="qv__motion" data-cover-label="Food at Home" data-cover-phase="1500">
+        <div class="cover">
+          <span class="qv__art">
+            <img src="img/foodathome-cover-frame-01.webp" width="1000" height="625" alt="The Food at Home website on a phone beside a green embroidered apron" loading="lazy" decoding="async">
+            <img class="qv__phone" data-src="img/foodathome-cover-frame-02.webp" width="1000" height="625" alt="" aria-hidden="true" decoding="async">
+          </span>
+        </div>
+        <button class="qv__pause" type="button" aria-label="Pause Food at Home animation" hidden>
+          <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path class="qv__pause-icon" fill="currentColor" d="M4 3h3v10H4zm5 0h3v10H9z"/><path class="qv__play-icon" fill="currentColor" d="M5 3l8 5-8 5z"/></svg>
+        </button>
       </div>
       <div>
         <h3 class="case__t"><span class="case__tl">Food@Home: website redesign for home meals and&nbsp;event catering</span></h3>
@@ -3011,20 +3019,32 @@ a:hover .arr-n,button:hover .arr-n{animation:arN .55s cubic-bezier(.22,1,.36,1)!
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "11d4e03a431e4833aad77b866239b063"}'></script><!-- End Cloudflare Web Analytics -->
 <script>
 (function(){
-  var cover=document.querySelector('.qv__motion');
-  if(!cover||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-  var phone=cover.querySelector('.qv__phone'),button=cover.querySelector('.qv__pause');
-  function loadPhone(){
-    if(phone.getAttribute('src'))return;
-    phone.src=phone.dataset.src;
-    phone.decode().then(function(){cover.dataset.motion='ready';button.hidden=false}).catch(function(){});
-  }
-  function inView(visible){cover.dataset.inView=String(visible);if(visible)loadPhone()}
-  if('IntersectionObserver' in window)new IntersectionObserver(function(entries){inView(entries[0].isIntersecting)},{threshold:.2}).observe(cover);
-  else inView(true);
-  button.addEventListener('click',function(){
-    var paused=cover.toggleAttribute('data-paused');
-    button.setAttribute('aria-label',paused?'Resume Qvocab animation':'Pause Qvocab animation');
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var cycleStart=performance.now(),cycleDuration=6000;
+  document.querySelectorAll('.qv__motion').forEach(function(cover){
+    var alternate=cover.querySelector('img[data-src]'),button=cover.querySelector('.qv__pause');
+    if(!alternate||!button)return;
+    var name=cover.dataset.coverLabel||'Qvocab';
+    var phaseOffset=Number(cover.dataset.coverPhase)||0;
+    function syncPhase(){
+      if(cover.dataset.motion!=='ready'||cover.dataset.inView!=='true'||cover.hasAttribute('data-paused'))return;
+      if(!alternate.getAnimations)return;
+      var animation=alternate.getAnimations()[0];
+      if(animation)animation.currentTime=(performance.now()-cycleStart-phaseOffset+cycleDuration)%cycleDuration;
+    }
+    function loadAlternate(){
+      if(alternate.getAttribute('src'))return;
+      alternate.src=alternate.dataset.src;
+      alternate.decode().then(function(){cover.dataset.motion='ready';button.hidden=false;syncPhase()}).catch(function(){});
+    }
+    function inView(visible){cover.dataset.inView=String(visible);if(visible){loadAlternate();syncPhase()}}
+    if('IntersectionObserver' in window)new IntersectionObserver(function(entries){inView(entries[0].isIntersecting)},{threshold:.2}).observe(cover);
+    else inView(true);
+    button.addEventListener('click',function(){
+      var paused=cover.toggleAttribute('data-paused');
+      button.setAttribute('aria-label',(paused?'Resume ':'Pause ')+name+' animation');
+      if(!paused)syncPhase();
+    });
   });
 })();
 </script>
