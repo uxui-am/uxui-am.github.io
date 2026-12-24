@@ -382,6 +382,3 @@
  .qv-case .qv-overview-row{display:contents}
  .qv-case .qv-overview-scroll li:not(:first-child){display:none}
 }
-/* end-of-case buttons: same as Breeze */
-.qv-case .case-cta{gap:16px}
-.qv-case .case-cta .case-cta__btn--talk .arrow{transform:rotate(135deg)}
