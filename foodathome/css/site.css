@@ -2711,3 +2711,18 @@ body.schools{--schools-bg:var(--theme-bg);--schools-panel:var(--theme-panel);--s
 .dlg .x:focus-visible{outline:2px solid var(--color-yellow-400);outline-offset:2px}
 /* the window takes the focus on opening, so the cross gets no browser ring until Tab */
 .dlg:focus,.dlg:focus-visible{outline:none}
+
+/* Plates: the whole plate sits inside the circle (img/plates), one size on every card, not cut by the card edge */
+.card .ph,.card.s .ph{--pl:calc(var(--h)*.7);right:calc(var(--h)*.07);bottom:calc(var(--h)*.07);width:var(--pl);height:var(--pl)}
+.sec:not(.list) .mcard .ph:not(.draw){right:14px;bottom:14px;width:136px;height:136px}
+@media (max-width:900px){
+  .meals .card .ph,.meals .card.s .ph,.sec:not(.list) .mcard .ph:not(.draw){right:12px;bottom:12px;width:118px;height:118px}
+}
+/* "+" now sits on the edge of the circle: solid white, so it stays visible on the card too */
+.mcard .mstep:not(.on){background:var(--color-white);-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:0 2px 8px rgba(20,6,8,.16)}
+/* reviews: the quote runs above the plate, the name stays to its left */
+.card.rvq .ph,.card.s.rvq .ph{--pl:calc(var(--h)*.56)}
+.card.rvq .txt{width:auto;right:24px}
+.card.rvq .tag{max-width:calc(100% - var(--h)*.56 - 8px)}
+@media (min-width:901px) and (max-width:1279px){.card.s .ph,.card .ph{--pl:calc(var(--h)*.66)}.card.rvq .ph,.card.s.rvq .ph{--pl:calc(var(--h)*.46)}}
+@media (min-width:1280px) and (max-height:760px){.card.s .ph,.card .ph{--pl:calc(var(--h)*.66)}.card.rvq .ph,.card.s.rvq .ph{--pl:calc(var(--h)*.56)}}
