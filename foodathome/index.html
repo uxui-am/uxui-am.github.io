@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Food@Home concept redesign</title>
+<meta name="description" content="Homemade meals, event catering and lunches for schools and camps.">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@800&family=Hanken+Grotesk:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/tokens.css?v=10">
+<link rel="stylesheet" href="css/site.css?v=382-close">
+<style>a:not([href]){cursor:default}a[data-dish]{cursor:pointer}</style>
+</head>
+<body>
+<script>
+// play the intro only on a fresh load at the top, not in test views, and not for reduced motion
+(function(){const q=location.search;if(scrollY<5&&!/[?&](p|t|e|o|meals|hov)=/.test(q)&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const d=document.documentElement;d.classList.add('intro');}})();
+</script>
+
+<!--H--><header class="header">
+  <a><img class="logo" src="img/logo.svg" alt="Food@Home"></a>
+  <nav class="nav display"><a>Meals at home</a><a>Event catering</a><a>Schools &amp; camps</a><a>About us</a><a>Contact</a></nav>
+  <div class="hright"><a class="hcta" aria-label="Order on WhatsApp"><span class="hwa"><img src="img/wa-yel.svg" alt=""></span><span class="hbtn display fx">Order</span></a><button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mnav"><span></span><span></span></button></div>
+</header>
+<nav class="mnav" id="mnav" hidden><a>Meals at home</a><a>Event catering</a><a>Schools &amp; camps</a><a>About us</a><a>Contact</a><a class="octa " aria-label="Order on WhatsApp"><img class="oic" src="img/wa-yel.svg" alt=""><span class="pill y fx">Order</span></a></nav><!--/H-->
+
+<section class="scene" id="top">
+  <div class="stage">
+    <div class="inner" id="inner">
+      <div class="split" id="split"></div>
+      <div class="media" id="media">
+        <video id="hvid" src="video/hero-canape-ficus.mp4" poster="img/hero-canape-ficus-poster.jpg" autoplay muted loop playsinline preload="auto" aria-label="Canapés being set out on a table"></video>
+        <div class="shade" id="shade"></div>
+      </div>
+      <button class="play" id="play" aria-label="Pause video" aria-pressed="false">
+        <svg class="i-pause" width="26" height="30" viewBox="0 0 26 30"><path d="M0 0h9v30H0zM17 0h9v30h-9z" fill="#3B1216"/></svg>
+        <svg class="i-play" width="28" height="32" viewBox="0 0 28 32"><path d="M0 0L28 16L0 32Z" fill="#3B1216"/></svg>
+      </button>
+      <div class="copy" id="copy"><div class="chip hrate"><b>★ 4.9</b>on Google</div>
+        <h1 class="display">Homemade food<br class="bd"> by us,<br class="bm"> for&nbsp;you</h1>
+        <p>Frozen meals and&nbsp;event catering.<br class="bm"> Delivery or&nbsp;pickup from&nbsp;our&nbsp;shop.</p>
+        <div class="btns">
+          <a class="pill y fx" aria-label="Order on WhatsApp">Order</a>
+          <a class="pill o fx" href="#meals" id="heroMenuLink">See the menu</a>
+        </div>
+      </div>
+    </div>
+    <div class="hbottom"><a class="alink display"><svg class="sic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11a3 3 0 1 0 6 0a3 3 0 0 0 -6 0"/><path d="M17.657 16.657l-4.243 4.243a2 2 0 0 1 -2.827 0l-4.244 -4.243a8 8 0 1 1 11.314 0z"/></svg>Get directions <img src="img/arrow-cream.svg" alt=""></a></div>
+    <div class="strip" id="stripTop">
+      <div class="ttl display"><svg class="sic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14l2 6h-18z"/><path d="M5 10v10h14v-10"/></svg>Our shop</div>
+      <div class="chips">
+        <div class="chip chip-rate"><b>★ 4.9</b>on Google</div>
+        <div class="chip"><img src="img/i-clock.svg" alt="">Mon–Fri 9:00–17:00</div>
+        <div class="chip"><img src="img/i-truck.svg" alt="">delivery or&nbsp;pickup</div>
+        <div class="chip"><img src="img/i-pin.svg" alt="">Av. Quinto Centenario, 52, Puerto de&nbsp;Santiago</div>
+      </div>
+      <a class="link alink display"><svg class="sic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11a3 3 0 1 0 6 0a3 3 0 0 0 -6 0"/><path d="M17.657 16.657l-4.243 4.243a2 2 0 0 1 -2.827 0l-4.244 -4.243a8 8 0 1 1 11.314 0z"/></svg>Get directions <img src="img/arrow-cream.svg" alt=""></a>
+    </div>
+  </div>
+</section>
+
+<div class="mscene" id="mscene">
+<section class="meals" id="meals" tabindex="-1">
+  <h2 class="display rv">Meals at home</h2>
+  <div class="cats rv">
+    <a class="cat">Mains <span>16</span></a><a class="cat">Sides <span>7</span></a><a class="cat">Salads <span>6</span></a><a class="cat">Snacks <span>5</span></a><a class="cat">Desserts <span>3</span></a>
+  </div>
+  <div class="cards">
+    <div class="row">
+      <a role="button" tabindex="0" class="card" data-train="3" data-dish="1" aria-haspopup="dialog"><span class="mbadges"><span class="mbadge hot" role="img" aria-label="Popular"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2c0 -.88 1.056 -1.331 1.692 -.722c1.958 1.876 3.096 5.995 1.75 9.12l-.08 .174l.012 .003c.625 .133 1.203 -.43 2.303 -2.173l.14 -.224a1 1 0 0 1 1.582 -.153c1.334 1.435 2.601 4.377 2.601 6.27c0 4.265 -3.591 7.705 -8 7.705s-8 -3.44 -8 -7.706c0 -2.252 1.022 -4.716 2.632 -6.301l.605 -.589c.241 -.236 .434 -.43 .618 -.624c1.43 -1.512 2.145 -2.924 2.145 -4.78"/></svg></span></span><div class="txt"><div><h3 class="display">Steak &amp; Ale Pie</h3></div><div class="pbox"><span class="price display">€7.10</span><span class="per">per person</span><span class="mdet">Details<img src="img/arrow-dark.svg" alt=""></span></div></div><img class="ph" src="img/menu/steak-ale-pie.jpg" alt=""></a>
+      <a role="button" tabindex="0" class="card" data-train="4" data-dish="6" aria-haspopup="dialog"><span class="mbadges"><span class="mbadge hot" role="img" aria-label="Popular"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2c0 -.88 1.056 -1.331 1.692 -.722c1.958 1.876 3.096 5.995 1.75 9.12l-.08 .174l.012 .003c.625 .133 1.203 -.43 2.303 -2.173l.14 -.224a1 1 0 0 1 1.582 -.153c1.334 1.435 2.601 4.377 2.601 6.27c0 4.265 -3.591 7.705 -8 7.705s-8 -3.44 -8 -7.706c0 -2.252 1.022 -4.716 2.632 -6.301l.605 -.589c.241 -.236 .434 -.43 .618 -.624c1.43 -1.512 2.145 -2.924 2.145 -4.78"/></svg></span></span><div class="txt"><div><h3 class="display">Beef Ragu Lasagna</h3></div><div class="pbox"><span class="price display">€7.10</span><span class="per">per person</span><span class="mdet">Details<img src="img/arrow-dark.svg" alt=""></span></div></div><img class="ph" src="img/menu/beef-lasagna.jpg" alt=""></a>
+    </div>
+    <div class="row">
+      <a role="button" tabindex="0" class="card s" data-train="2" data-dish="5" aria-haspopup="dialog"><span class="mbadges"><span class="mbadge" role="img" aria-label="Gluten-free"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V7m0 1C9.6 6 9.7 4 12 2c2.3 2 2.4 4 0 6ZM12 12C8 12 6 10 6 7c3.5 0 6 2 6 5Zm0 0c4 0 6-2 6-5-3.5 0-6 2-6 5Zm0 5c-4 0-6-2-6-5 3.5 0 6 2 6 5Zm0 0c4 0 6-2 6-5-3.5 0-6 2-6 5Z"/><path class="knock" d="M4 20 20 4"/><path d="M4 20 20 4"/></svg></span><span class="mbadge hot" role="img" aria-label="Popular"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2c0 -.88 1.056 -1.331 1.692 -.722c1.958 1.876 3.096 5.995 1.75 9.12l-.08 .174l.012 .003c.625 .133 1.203 -.43 2.303 -2.173l.14 -.224a1 1 0 0 1 1.582 -.153c1.334 1.435 2.601 4.377 2.601 6.27c0 4.265 -3.591 7.705 -8 7.705s-8 -3.44 -8 -7.706c0 -2.252 1.022 -4.716 2.632 -6.301l.605 -.589c.241 -.236 .434 -.43 .618 -.624c1.43 -1.512 2.145 -2.924 2.145 -4.78"/></svg></span></span><div class="txt"><div><h3 class="display">Thai Green Chicken Curry</h3></div><div class="pbox"><span class="price display">€6.80</span><span class="per">per person</span><span class="mdet">Details<img src="img/arrow-dark.svg" alt=""></span></div></div><img class="ph" src="img/menu/thai-green-chicken-curry.jpg" alt=""></a>
+      <a role="button" tabindex="0" class="card s" data-train="1" data-dish="8" aria-haspopup="dialog"><span class="mbadges"><span class="mbadge" role="img" aria-label="Gluten-free"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V7m0 1C9.6 6 9.7 4 12 2c2.3 2 2.4 4 0 6ZM12 12C8 12 6 10 6 7c3.5 0 6 2 6 5Zm0 0c4 0 6-2 6-5-3.5 0-6 2-6 5Zm0 5c-4 0-6-2-6-5 3.5 0 6 2 6 5Zm0 0c4 0 6-2 6-5-3.5 0-6 2-6 5Z"/><path class="knock" d="M4 20 20 4"/><path d="M4 20 20 4"/></svg></span><span class="mbadge hot" role="img" aria-label="Popular"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2c0 -.88 1.056 -1.331 1.692 -.722c1.958 1.876 3.096 5.995 1.75 9.12l-.08 .174l.012 .003c.625 .133 1.203 -.43 2.303 -2.173l.14 -.224a1 1 0 0 1 1.582 -.153c1.334 1.435 2.601 4.377 2.601 6.27c0 4.265 -3.591 7.705 -8 7.705s-8 -3.44 -8 -7.706c0 -2.252 1.022 -4.716 2.632 -6.301l.605 -.589c.241 -.236 .434 -.43 .618 -.624c1.43 -1.512 2.145 -2.924 2.145 -4.78"/></svg></span></span><div class="txt"><div><h3 class="display">Chilli Con Carne</h3></div><div class="pbox"><span class="price display">€6.80</span><span class="per">per person</span><span class="mdet">Details<img src="img/arrow-dark.svg" alt=""></span></div></div><img class="ph" src="img/menu/chilli-con-carne.jpg" alt=""></a>
+      <a role="button" tabindex="0" class="card s" data-train="0" data-dish="34" aria-haspopup="dialog"><span class="mbadges"><span class="mbadge" role="img" aria-label="Gluten-free"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V7m0 1C9.6 6 9.7 4 12 2c2.3 2 2.4 4 0 6ZM12 12C8 12 6 10 6 7c3.5 0 6 2 6 5Zm0 0c4 0 6-2 6-5-3.5 0-6 2-6 5Zm0 5c-4 0-6-2-6-5 3.5 0 6 2 6 5Zm0 0c4 0 6-2 6-5-3.5 0-6 2-6 5Z"/><path class="knock" d="M4 20 20 4"/><path d="M4 20 20 4"/></svg></span><span class="mbadge" role="img" aria-label="Vegetarian"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21s9.834 -3.489 12.684 -6.34a4.487 4.487 0 0 0 0 -6.344a4.483 4.483 0 0 0 -6.342 0c-2.86 2.861 -6.347 12.689 -6.347 12.689l.005 -.005"/><path d="M9 13l-1.5 -1.5"/><path d="M16 14l-2 -2"/><path d="M22 8s-1.14 -2 -3 -2c-1.406 0 -3 2 -3 2s1.14 2 3 2s3 -2 3 -2"/><path d="M16 2s-2 1.14 -2 3s2 3 2 3s2 -1.577 2 -3c0 -1.86 -2 -3 -2 -3"/></svg></span><span class="mbadge hot" role="img" aria-label="Popular"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2c0 -.88 1.056 -1.331 1.692 -.722c1.958 1.876 3.096 5.995 1.75 9.12l-.08 .174l.012 .003c.625 .133 1.203 -.43 2.303 -2.173l.14 -.224a1 1 0 0 1 1.582 -.153c1.334 1.435 2.601 4.377 2.601 6.27c0 4.265 -3.591 7.705 -8 7.705s-8 -3.44 -8 -7.706c0 -2.252 1.022 -4.716 2.632 -6.301l.605 -.589c.241 -.236 .434 -.43 .618 -.624c1.43 -1.512 2.145 -2.924 2.145 -4.78"/></svg></span></span><div class="txt"><div><h3 class="display">Apple &amp; Ginger Crumble</h3></div><div class="pbox"><span class="price display">€5.20</span><span class="per">per person</span><span class="mdet">Details<img src="img/arrow-dark.svg" alt=""></span></div></div><img class="ph" src="img/menu/apple-crumble.jpg" alt=""></a>
+    </div>
+  </div>
+  <a class="more rv fx">Full menu <img src="img/arrow-pill.svg" alt=""></a>
+</section>
+</div>
+
+<div class="escene" id="escene">
+<section class="events" id="events">
+  <h2 class="display rv">Event catering</h2>
+  <div class="cats rv"><a class="cat">Canapés</a><a class="cat">BBQ</a><a class="cat">Menu examples</a></div>
+  <div class="ecards">
+    <a class="ecard"><div class="ph-wrap"><img class="ph" src="img/events/buffet-plated-wedding.jpg" alt=""><div class="tags"><span>60 guests</span></div></div><h3 class="display">Wedding buffet</h3><p>Mini burgers, tacos, prawns</p></a>
+    <a class="ecard"><div class="ph-wrap"><img class="ph" src="img/events/buffet-plated-birthday70.jpg" alt=""><div class="tags"><span>70 guests</span></div></div><h3 class="display">Birthday</h3><p>Sushi, kebabs, canapés</p></a>
+    <a class="ecard"><div class="ph-wrap"><img class="ph" src="img/events/home-anniversary-plated.jpg" alt=""><div class="tags"><span>12 guests</span></div></div><h3 class="display">Anniversary dinner</h3><p>Canapés, starter, main, dessert</p></a>
+  </div>
+  <a class="more dark rv fx fx-r">Full menu <img src="img/arrow-cream.svg" alt=""></a>
+</section>
+</div>
+
+<section class="hschools" id="schools">
+  <h2 class="display rv">Schools &amp;&nbsp;camps</h2>
+  <div class="cats rv"><a class="cat">School</a><a class="cat">Summer camp</a></div>
+  <div class="hs-belt rv" aria-hidden="true"><div class="hs-run"><img src="img/events/home-lunches.webp?v=2" width="1231" height="232" alt=""><img src="img/events/home-lunches-camp.webp?v=2" width="1230" height="251" alt=""><img src="img/events/home-lunches.webp?v=2" width="1231" height="232" alt=""><img src="img/events/home-lunches-camp.webp?v=2" width="1230" height="251" alt=""><img src="img/events/home-lunches.webp?v=2" width="1231" height="232" alt=""><img src="img/events/home-lunches-camp.webp?v=2" width="1230" height="251" alt=""></div></div>
+  <p class="rv">Lunches from&nbsp;Monday to&nbsp;Friday. Homemade bread and&nbsp;seasonal fruit with&nbsp;every lunch.</p>
+  <a class="more dark rv fx fx-r">Full menu <img src="img/arrow-cream.svg" alt=""></a>
+</section>
+
+<section class="order" id="order">
+  <div class="opanel rv">
+    <h2 class="display">Ordering homemade food should <br>feel as <span class="nw">easy as <em>texting</em></span> <em>a&nbsp;friend</em></h2>
+    <p>Send us a&nbsp;WhatsApp message with what you would like from the menu, or&nbsp;a&nbsp;few words about your event. Our menu: dinners at&nbsp;home and food for events of&nbsp;up to&nbsp;70 guests.</p>
+    <a class="octa" aria-label="Order on WhatsApp"><img class="oic" src="img/wa-yel.svg" alt=""><span class="pill y fx">Order</span></a>
+  </div>
+</section>
+
+<section class="about" id="about" data-v="a">
+  <div class="vsw" hidden role="group" aria-label="About us layout"><span>Variant</span><button type="button" data-v="a" aria-pressed="false">1</button><button type="button" data-v="h" aria-pressed="true">5</button></div>
+
+  <div class="av av-a">
+    <div class="c-l rv">
+      <div class="txt"><h2 class="display">Three cooks,<br>one&nbsp;kitchen</h2><p class="lead">We are Hannah, Vicki and&nbsp;Roci. Since&nbsp;2016 we&nbsp;have been cooking with local ingredients and&nbsp;making our own pastry and&nbsp;stock.</p></div>
+      <a class="more dark fx fx-r">More about us <img src="img/arrow-cream.svg" alt=""></a>
+    </div>
+    <div class="circle rv"><img src="img/team.jpg" alt="Hannah, Vicki and Roci in their kitchen"></div>
+    <div class="c-r rv">
+      <p class="num"><b data-to="12">12</b><span>years of&nbsp;experience</span></p>
+      <p class="num"><b data-to="37">37</b><span>dishes for&nbsp;home</span></p>
+      <p class="num"><b data-to="70">70</b><span>guests at a&nbsp;birthday buffet</span></p>
+    </div>
+  </div>
+
+  <div class="av av-h">
+    <div class="hpin">
+      <h2 class="vh">Three cooks, one kitchen</h2>
+      <div class="hplate"><div class="hring"><svg viewBox="0 0 1000 1000" aria-hidden="true"><defs><path id="hrp" d="M500,500 m-392,0 a392,392 0 1,1 784,0 a392,392 0 1,1 -784,0"/></defs><text><textPath href="#hrp">Three cooks · one kitchen · Three cooks · one kitchen · </textPath></text></svg></div><div class="hphoto"><img src="img/team.jpg" alt="Hannah, Vicki and Roci in their kitchen"></div></div>
+      <div class="hov">
+        <div class="hov-l hi"><p class="lead">We are Hannah, Vicki and&nbsp;Roci. We cook with local ingredients and&nbsp;make our own pastry and&nbsp;stock.</p><a class="mlink">More about us <img src="img/arrow-light.svg" alt=""></a></div>
+        <div class="hov-r"><p class="num hi"><b>12</b><span>years of&nbsp;experience</span></p><p class="num hi"><b>37</b><span>dishes for&nbsp;home</span></p><p class="num hi"><b>70</b><span>guests at a&nbsp;birthday buffet</span></p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="av av-e">
+    <div class="txt rv"><h2 class="display">Three cooks, one&nbsp;kitchen</h2></div>
+    <div class="ring rv"><svg class="rtext" viewBox="0 0 600 600" aria-hidden="true"><defs><path id="rp" d="M300,300 m-276,0 a276,276 0 1,1 552,0 a276,276 0 1,1 -552,0"/></defs><text><textPath href="#rp" textLength="1730" lengthAdjust="spacing">Homemade by&#160;us · local ingredients · our own pastry and&#160;stock · since 2016 · three cooks, one kitchen · </textPath></text></svg><div class="circle"><img src="img/team.jpg" alt="Hannah, Vicki and Roci in their kitchen"></div></div>
+    <div class="txt rv"><p class="lead">We are Hannah, Vicki and&nbsp;Roci. We cook with local ingredients and&nbsp;make our own pastry and&nbsp;stock.</p><a class="mlink">More about us <img src="img/arrow-dark.svg" alt=""></a></div>
+    <div class="nums rv"><p class="num"><b data-to="2016">2016</b><span>food@home was born</span></p><p class="num"><b data-to="37">37</b><span>dishes for&nbsp;home</span></p><p class="num"><b data-to="70">70</b><span>guests at a&nbsp;birthday buffet</span></p></div>
+  </div>
+
+  <div class="av av-f">
+    <p class="huge h1 display rv" aria-hidden="true">Three cooks,</p>
+    <div class="circle rv"><img src="img/team.jpg" alt="Hannah, Vicki and Roci in their kitchen"></div>
+    <div class="fl rv"><h2 class="display vh">Three cooks, one kitchen</h2><p class="lead">We are Hannah, Vicki and&nbsp;Roci. We cook with local ingredients and&nbsp;make our own pastry and&nbsp;stock.</p><a class="mlink">More about us <img src="img/arrow-dark.svg" alt=""></a></div>
+    <div class="fr rv"><p class="num"><b data-to="2016">2016</b><span>food@home was born</span></p><p class="num"><b data-to="37">37</b><span>dishes for&nbsp;home</span></p><p class="num"><b data-to="70">70</b><span>guests at a&nbsp;birthday buffet</span></p></div>
+    <p class="huge h2 display rv" aria-hidden="true">one kitchen</p>
+  </div>
+
+  <div class="av av-g">
+    <div class="gl rv"><h2 class="display">Three cooks, one&nbsp;kitchen</h2><p class="lead">We are Hannah, Vicki and&nbsp;Roci. We cook with local ingredients and&nbsp;make our own pastry and&nbsp;stock.</p><a class="mlink">More about us <img src="img/arrow-light.svg" alt=""></a></div>
+    <div class="circle rv"><img src="img/team.jpg" alt="Hannah, Vicki and Roci in their kitchen"></div>
+    <div class="gr rv"><p class="num"><b data-to="2016">2016</b><span>food@home was born</span></p><p class="num"><b data-to="37">37</b><span>dishes for&nbsp;home</span></p><p class="num"><b data-to="70">70</b><span>guests at a&nbsp;birthday buffet</span></p></div>
+  </div>
+
+  <div class="av av-b">
+    <div class="faces rv"><img src="img/t1.png" alt=""><img src="img/t2.png" alt=""><img src="img/t3.png" alt=""></div>
+    <h2 class="display rv">Three cooks, one&nbsp;kitchen</h2>
+    <p class="lead rv">We are Hannah, Vicki and&nbsp;Roci. We cook with local ingredients and&nbsp;make our own pastry and&nbsp;stock.</p>
+    <a class="mlink rv">More about us <img src="img/arrow-dark.svg" alt=""></a>
+    <div class="nums rv"><p class="num"><b data-to="2016">2016</b><span>food@home was born</span></p><p class="num"><b data-to="37">37</b><span>dishes for&nbsp;home</span></p><p class="num"><b data-to="70">70</b><span>guests at a&nbsp;birthday buffet</span></p></div>
+  </div>
+
+  <div class="av av-c" id="avc">
+    <div class="photo"><img src="img/team.jpg" alt="Hannah, Vicki and Roci in their kitchen"></div>
+    <div class="panel"><h2 class="display">Three cooks, one&nbsp;kitchen</h2><p class="lead">We are Hannah, Vicki and&nbsp;Roci. We cook with local ingredients and&nbsp;make our own pastry and&nbsp;stock.</p><a class="mlink">More about us <img src="img/arrow-cream.svg" alt=""></a></div>
+    <p class="stk num s1"><b data-to="2016">2016</b><span>food@home was born</span></p>
+    <p class="stk num s2"><b data-to="37">37</b><span>dishes for&nbsp;home</span></p>
+    <p class="stk num s3"><b data-to="70">70</b><span>guests at a&nbsp;birthday buffet</span></p>
+  </div>
+
+  <div class="av av-d">
+    <div class="arch rv"><img src="img/team.jpg" alt="Hannah, Vicki and Roci in their kitchen"></div>
+    <div class="txt rv"><h2 class="display">Three cooks, one&nbsp;kitchen</h2><p class="lead">We are Hannah, Vicki and&nbsp;Roci. We cook with local ingredients and&nbsp;make our own pastry and&nbsp;stock.</p>
+      <div class="nums"><p class="num"><b data-to="2016">2016</b><span>food@home was born</span></p><p class="num"><b data-to="37">37</b><span>dishes for&nbsp;home</span></p><p class="num"><b data-to="70">70</b><span>guests at a&nbsp;birthday buffet</span></p></div>
+      <a class="mlink" style="color:var(--yel)">More about us <img src="img/arrow-light.svg" alt=""></a></div>
+  </div>
+</section>
+
+<div class="rscene" id="rscene">
+<section class="reviews" id="reviews">
+  <h2 class="display rv">Reviews</h2>
+  <div class="cards">
+    <div class="row">
+      <figure class="card s rvq" data-train="3"><div class="txt"><div><q>One of the best seafood paellas I’ve ever had</q><figcaption class="tag">Dácil P.</figcaption></div><p class="st">★★★★★</p></div><img class="ph" src="img/reviews/dacil-plated.jpg" alt="" loading="lazy"></figure>
+      <figure class="card s rvq" data-train="4"><div class="txt"><div><q>Delicious food and&nbsp;a&nbsp;budget made to&nbsp;measure</q><figcaption class="tag">María Belén A.</figcaption></div><p class="st">★★★★★</p></div><img class="ph" src="img/reviews/maria-plated.jpg" alt="" loading="lazy"></figure>
+      <figure class="card s rvq" data-train="5"><div class="txt"><div><q>Highly recommend hiring the chefs for&nbsp;a&nbsp;chilled out but high-quality service</q><figcaption class="tag">Calum G., 60th birthday in&nbsp;a&nbsp;villa</figcaption></div><p class="st">★★★★★</p></div><img class="ph" src="img/reviews/calum-plated.jpg" alt="" loading="lazy"></figure>
+      <figure class="card s rvq" data-train="6"><div class="txt"><div><q>Everything done for&nbsp;us and&nbsp;no washing up!</q><figcaption class="tag">Karin S., 70th birthday</figcaption></div><p class="st">★★★★★</p></div><img class="ph" src="img/reviews/karin-plated.jpg" alt="" loading="lazy"></figure>
+    </div>
+    <div class="row">
+      <figure class="card s rvq" data-train="2"><div class="txt"><div><q>The menu selection, portion sizes and&nbsp;incredible value for&nbsp;money were absolutely outstanding</q><figcaption class="tag">Lauren K., celebration in&nbsp;a&nbsp;villa</figcaption></div><p class="st">★★★★★</p></div><img class="ph" src="img/reviews/lauren-plated.jpg" alt="" loading="lazy"></figure>
+      <figure class="card s rvq" data-train="1"><div class="txt"><div><q>Every guest loved the food, and&nbsp;it was such a&nbsp;relief for&nbsp;me not having to&nbsp;cook</q><figcaption class="tag">John Dale B., birthday party at&nbsp;home</figcaption></div><p class="st">★★★★★</p></div><img class="ph" src="img/reviews/john-plated.jpg" alt="" loading="lazy"></figure>
+      <figure class="card s rvq" data-train="0"><div class="txt"><div><q>It looked absolutely beautiful and&nbsp;tasted just as&nbsp;good — everyone loved it</q><figcaption class="tag">Denise H., 80th birthday cake</figcaption></div><p class="st">★★★★★</p></div><img class="ph" src="img/reviews/denise-plated.jpg" alt="" loading="lazy"></figure>
+    </div>
+  </div>
+  <a class="more dark rv fx fx-r rgo"><b>★ 4.9</b>on Google <img src="img/arrow-cream.svg" alt=""></a>
+</section>
+</div>
+
+<!--F--><footer class="footer f7" id="contact"><div class="fpanel">
+  <div class="ftop">
+    <a class="flogo"><img src="img/footer-logo.svg" alt="Food@Home" width="161.421" height="127.944"></a>
+    <nav class="flinks display" aria-label="Footer"><a>Meals at home</a><a>Event catering</a><a>Schools &amp; camps</a><a>About us</a><a>Contact</a></nav>
+    <div class="factions">
+      <a class="hcta" aria-label="Order on WhatsApp"><span class="hwa"><img src="img/footer-wa.svg" alt=""></span><span class="hbtn display fx">Order</span></a>
+      <a class="fdirections display fx">Get directions</a>
+      <div class="fsocial"><a aria-label="Facebook"><img src="img/footer-fb.svg" alt=""></a><a aria-label="Instagram"><img src="img/footer-ig.svg" alt=""></a></div>
+    </div>
+  </div>
+  <hr class="fdiv">
+  <div class="fbottom"><span class="fcopy">&copy; Food@Home</span><a class="fcopy fprivacy">Privacy</a></div>
+</div></footer><!--/F-->
+
+<script>
+const $=id=>document.getElementById(id);
+const scene=document.querySelector('.scene'),inner=$('inner'),media=$('media'),img=media.querySelector('video,img'),
+  shade=$('shade'),copy=$('copy'),play=$('play'),split=$('split'),stripTop=$('stripTop');
+const qs=new URLSearchParams(location.search);
+if(qs.has('hov'))document.documentElement.classList.add('hov');   // test hook: show hover state
+const forceP=qs.has('p')?parseFloat(qs.get('p')):null;           // test hook: 0..2
+if(qs.has('t')){scene.style.display='none';document.querySelectorAll('.rv').forEach(e=>e.classList.add('in'));}
+if(qs.has('e')||qs.has('o')){scene.style.display='none';document.getElementById('mscene').style.display='none';document.querySelectorAll('.rv').forEach(e=>e.classList.add('in'));}
+if(qs.has('meals')){scene.style.display='none';document.querySelectorAll('.rv').forEach(e=>e.classList.add('in'));}
+
+// test hook: ?only=about shows just that section (for screenshots)
+if(qs.has('only')){const k=qs.get('only');document.querySelectorAll('body > section, body > div:not(.concept), body > footer').forEach(e=>{if(e.id!==k&&!e.querySelector('#'+k)&&!(k==='contact'&&e.tagName==='FOOTER'))e.style.display='none';});document.querySelector('.header').style.display='none';document.querySelectorAll('.rv').forEach(e=>e.classList.add('in'));}
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+const lerp=(a,b,t)=>a+(b-a)*t, clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+const RATIO=440/1120; // card proportion from the mock-up
+let L={},stableH=0,stableW=0;
+function layout(){
+  const cs=getComputedStyle(document.documentElement);
+  const hdr=parseFloat(cs.getPropertyValue('--hdr')), strip=parseFloat(cs.getPropertyValue('--strip'));
+  const W=innerWidth,mobile=W<=900;
+  // phones: the address bar shows/hides while scrolling and changes innerHeight; keep one height so the scene doesn't jump
+  if(!mobile||!stableH||W!==stableW){stableH=innerHeight;stableW=W;}
+  const H=mobile?stableH:innerHeight;
+  scene.querySelector('.stage').style.height=mobile?H+'px':'';
+  // phones: the Our shop strip sits in the page flow right under the hero; desktop: inside the pinned stage
+  const stage=scene.querySelector('.stage');
+  if(mobile&&stripTop.parentNode===stage)scene.after(stripTop);
+  if(!mobile&&stripTop.parentNode!==stage)stage.append(stripTop);
+  const ch=copy.offsetHeight;
+  const visH=H-hdr-strip;
+  const hb=mobile?((document.querySelector('.hbottom .alink')||{offsetHeight:0}).offsetHeight+48):0; // phones: rating + directions at the bottom
+  const cStart=hdr+Math.max(24,(visH-hb-ch)/2);       // copy centred over full-bleed video, above the bottom row
+  // Centre the Google rating in the gap above the headline without moving the hero copy.
+  const rating=copy.querySelector(".hrate");
+  if(mobile){
+    const heading=copy.querySelector("h1");
+    const gapMiddle=(hdr+cStart+heading.offsetTop)/2;
+    const ratingMiddle=cStart+rating.offsetTop+rating.offsetHeight/2;
+    rating.style.transform="translateY("+(gapMiddle-ratingMiddle)+"px)";
+  }else rating.style.transform="";
+  const cEnd=hdr+(mobile?32:56);                       // copy at top of red area
+  const eTop=cEnd+ch+(mobile?32:56);
+  const eW=Math.min(1620,W-(mobile?32:80)); // same grid as header and cards
+  const eH=mobile?eW*0.75:eW*RATIO;
+  const eL=(W-eW)/2;
+  const boxH=Math.max(H,eTop+eH);                      // media box (from the top of the screen) tall enough for the final card
+  const overflow=Math.max(0,eTop+eH+(mobile?40:72)-H); // how far the composition slides up after collapsing
+  const A=H*0.9;                                        // scroll distance for collapsing
+  media.style.height=boxH+'px';
+  split.style.top=(eTop+eH/2)+'px';split.style.height=(H+overflow+200)+'px';
+  // phones: no pinned scroll scene (it fought the browser bars and the card edge ran through the text); plain full-screen hero
+  scene.style.height=mobile?H+'px':reduce?'auto':(H+A+overflow+H*0.15)+'px';
+  // phones: Get directions sits in the middle between the buttons and the bottom of the screen
+  const hbEl=document.querySelector('.hbottom');if(hbEl)hbEl.style.top=mobile?(cStart+ch)+'px':'';
+  // reduced motion: nothing collapses or slides, so the stage is as tall as the heading and the whole card
+  if(reduce&&!mobile)stage.style.height=(forceP===0?H:H+overflow)+'px';
+  L={hdr,strip,W,H,ch,cStart,cEnd,eTop,eW,eH,eL,boxH,overflow,A};
+}
+function render(){
+  const {hdr,strip,W,H,cStart,cEnd,eTop,eW,eH,eL,boxH,overflow,A}=L;
+  let y=W<=900?0:reduce?A+overflow:-scene.getBoundingClientRect().top;
+  if(forceP!==null)y=forceP<=1?forceP*A:A+(forceP-1)*overflow;
+  const e=ease(clamp(y/A,0,1));
+  const p2=reduce?0:overflow?clamp((y-A)/overflow,0,1):1;
+  // clip photo from full screen (under the header and the shop strip) to the card
+  const visBottom=boxH-H;
+  const t=lerp(0,eTop,e), l=lerp(0,eL,e), r=lerp(0,W-eL-eW,e), b=lerp(visBottom,boxH-(eTop+eH),e), rad=lerp(0,24,e);
+  media.style.clipPath=`inset(${t}px ${r}px ${b}px ${l}px round ${rad}px)`;
+  // photo follows the visible window, so the canapés stay in frame at every stage
+  Object.assign(img.style,{top:t+'px',left:l+'px',width:(W-l-r)+'px',height:(boxH-t-b)+'px'});
+  shade.style.top=t+'px';shade.style.height=(boxH-t-b)+'px';
+  img.style.setProperty('--s',lerp(1.12,1,e));
+  shade.style.opacity=lerp(1,.05,e);
+  copy.style.transform=`translateY(${lerp(cStart,cEnd,e)}px)`;
+  copy.querySelector('h1').style.textShadow=`0 2px 30px rgba(0,0,0,${lerp(.35,0,e)})`;
+  split.style.opacity=clamp((e-.3)/.5,0,1);
+  const pp=clamp((e-.75)/.25,0,1);
+  play.style.left=(eL+eW/2)+'px';play.style.top=(eTop+eH/2)+'px';
+  play.style.opacity=pp;play.style.transform=`translate(-50%,-50%) scale(${lerp(.6,1,pp)})`;
+  play.style.pointerEvents=pp>.5?'auto':'none';
+  // Our shop strip slides away while the video collapses
+  const se=clamp(e/.5,0,1);
+  stripTop.style.transform=`translateY(${se*100}%)`;stripTop.style.opacity=1-se;
+  stripTop.style.visibility=se>=1?'hidden':'visible';
+  // after collapsing, the whole composition scrolls up so the full card is visible
+  inner.style.transform=`translateY(${-overflow*p2}px)`;
+}
+addEventListener('resize',()=>{layout();render();});
+addEventListener('scroll',()=>requestAnimationFrame(render),{passive:true});
+document.fonts.ready.then(()=>{layout();render();});
+layout();render();
+
+
+/* ---- Meals at home: cards arrive as a "train", driven by scroll (reverses on scroll up) ----
+   Track: enter from the right along the top row, turn down at the left edge of the grid,
+   run right along the bottom row. Order: Apple, Chilli, Thai, Steak, Beef.
+   Cars keep the 16px layout gap; at the corner a car waits until the one ahead
+   has cleared the turn, so they never overlap. Everything is a pure function of scroll. */
+function cardTrain2(scId,secId){
+  const msc=document.getElementById(scId), meals=document.getElementById(secId);
+  const box=meals.querySelector('.cards');
+  const cars=[...box.querySelectorAll('[data-train]')].sort((a,b)=>a.dataset.train-b.dataset.train);
+  if(reduce||qs.has('meals')||innerWidth<=900)return;
+  const GAP=16, SCROLL_PER_PX=1/3.2;   // 1px of scroll moves the train 3.2px
+  let T=null, allowTitle=false, reachedLanding=false;
+  function measure(){
+    allowTitle=reachedLanding=false;
+    cars.forEach(c=>c.style.transform='');
+    msc.style.height='';meals.style.top='';
+    const B=box.getBoundingClientRect();
+    const rows=[...box.querySelectorAll('.row')].map(r=>r.getBoundingClientRect().top-B.top);
+    const V=rows[1]-rows[0];
+    const startX=innerWidth-B.left+GAP;                  // first position: just outside the right edge
+    const u1=startX, u2=startX+V;                        // corner: start and end of the drop
+    let off=0,prev=null;
+    const list=cars.map(c=>{
+      const r=c.getBoundingClientRect(), fx=r.left-B.left, fy=r.top-B.top;
+      const bottom=Math.abs(fy-rows[1])<2;
+      const uEnd=bottom?u2+fx:startX-fx;                 // distance along the track to its slot
+      if(prev)off+=prev.w+GAP;
+      const it={c,w:r.width,fx,fy,uEnd,off};prev=it;return it;
+    });
+    T={list,rows,V,startX,u1,u2};
+    // simulate the whole run once (2px steps); scroll then just looks up the frame,
+    // so it plays the same forwards and backwards
+    const STEP=2, U=list.map(()=>[]);let D=0,cur=list.map(()=>0);
+    while(D<2e5){
+      let prevU=null,prevW=0;
+      list.forEach((it,k)=>{
+        let u=clamp(D-it.off,0,it.uEnd);
+        if(k){
+          const p=prevU;
+          if(p<=u1)u=Math.min(u,p-(prevW+GAP));            // both on the top row: 16px behind
+          else if(p<u2)u=Math.min(u,u1-(prevW+GAP));       // car ahead is dropping: wait clear of the corner
+          else if(u>u1){                                    // car ahead is on the bottom row
+            u=(p-u2<it.w+GAP)?Math.min(u,u1)                // corner not free yet
+                             :Math.min(u,p-(it.w+GAP));     // follow 16px behind
+          }
+          u=Math.max(cur[k],Math.min(u,cur[k]+STEP));       // never jump: at most train speed
+        }
+        cur[k]=u;U[k].push(u);prevU=u;prevW=it.w;
+      });
+      if(list.every((it,k)=>cur[k]>=it.uEnd-.5))break;
+      D+=STEP;
+    }
+    T.U=U;T.STEP=STEP;T.Dmax=D;
+    const mealsH=meals.offsetHeight;
+    const hdr=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--hdr'));
+    T.top=clamp(innerHeight-mealsH,Math.min(0,innerHeight-mealsH),0);
+    meals.style.top=T.top+'px';
+    T.travel=T.Dmax*SCROLL_PER_PX;
+    T.hold=innerHeight*.5;                              // stay pinned a bit after the last card is in place
+    msc.style.height=(mealsH+T.travel+T.hold)+'px';
+  }
+  function positions(D){
+    const f=clamp(D/T.STEP,0,T.U[0].length-1),a=Math.floor(f),b=Math.min(a+1,T.U[0].length-1),t=f-a;
+    return T.U.map(arr=>arr[a]+(arr[b]-arr[a])*t);
+  }
+  function pos(u){                                       // track coordinate -> x,y inside .cards
+    const {rows,startX,u1,u2}=T;
+    if(u<=u1)return [startX-u,rows[0]];
+    if(u<=u2)return [0,rows[0]+(u-u1)];
+    return [u-u2,rows[1]];
+  }
+  const finishOffset=()=>T.travel-T.top;
+  function render(){
+    if(!T)return;
+    const r=msc.getBoundingClientRect();
+    // Start as soon as the heading is on screen; finish at the end of the train's travel.
+    const startAt=innerHeight*.55, range=startAt+finishOffset();
+    if(allowTitle){
+      if(r.top<=-finishOffset()+2)reachedLanding=true;
+      if(reachedLanding&&(r.top>startAt||r.bottom<=0)){
+        allowTitle=reachedLanding=false;
+        meals.style.top=T.top+'px';
+      }
+    }
+    let D=clamp((startAt-r.top)/range,0,1)*T.Dmax;
+    if(qs.has('t'))D=parseFloat(qs.get('t'))*T.Dmax;   // test hook
+    positions(D).forEach((u,k)=>{
+      const it=T.list[k],[x,y]=pos(u),done=u>=it.uEnd-.5;
+      it.c.style.transition=done?'':'none';
+      it.c.style.transform=done?'':`translate(${x-it.fx}px,${y-it.fy}px)`;
+    });
+  }
+  const run=()=>{measure();render();};
+  document.fonts.ready.then(run);run();
+  addEventListener('resize',run);
+  addEventListener('scroll',()=>requestAnimationFrame(render),{passive:true});
+  return ()=>{
+    // Preserve the heading at the CTA landing on short desktop screens.
+    // The animation and its end still use the same measured track as natural scrolling.
+    if(T.top<0){
+      allowTitle=true;
+      reachedLanding=false;
+      meals.style.top=Math.min(0,T.top+T.hold-2)+'px';
+    }
+    return window.scrollY+msc.getBoundingClientRect().top+Math.ceil(finishOffset())+1;
+  };
+}
+const mealsTrainEnd=cardTrain2('mscene','meals');
+cardTrain2('rscene','reviews');
+
+$('heroMenuLink').addEventListener('click',e=>{
+  if(e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button!==0)return;
+  const meals=$('meals'), motion=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const header=document.querySelector('.header');
+  const top=mealsTrainEnd&&innerWidth>900&&!motion
+    ?mealsTrainEnd()
+    :window.scrollY+meals.getBoundingClientRect().top-header.offsetHeight;
+  e.preventDefault();
+  if(location.hash!=='#meals')history.pushState(null,'','#meals');
+  meals.focus({preventScroll:true});
+  window.scrollTo({top,behavior:motion?'instant':'smooth'});
+});
+
+
+// Event catering and Reviews: the three cards ride in from the right as one train (16px gaps kept), driven by scroll
+function cardTrain(scId,secId,rowSel,early){
+  const sc=document.getElementById(scId), ev=document.getElementById(secId);
+  const row=ev.querySelector(rowSel), cards=[...row.children];
+  if(reduce||innerWidth<=900)return;
+  let E=null;
+  function measure(){
+    cards.forEach(c=>c.style.transform='');
+    const h=ev.offsetHeight, R=row.getBoundingClientRect();
+    E={top:Math.min(0,innerHeight-h), dist:innerWidth-R.left+40};
+    ev.style.top=E.top+'px';
+    E.travel=early?0:E.dist/3.2*1.4; E.hold=innerHeight*(early?.25:.4);
+    sc.style.height=(h+E.travel+E.hold)+'px';
+  }
+  function render(){
+    if(!E)return;
+    const r=sc.getBoundingClientRect(), startAt=innerHeight*.55;
+    // early: the cards are in place by the time the section pins (for a section taller than the screen)
+    let p=clamp((startAt-r.top)/(early?Math.max(1,startAt-E.top-innerHeight*.1):(startAt-E.top+E.travel)),0,1);
+    if(qs.has('e'))p=parseFloat(qs.get('e'));          // test hook
+    const ease=1-Math.pow(1-p,2), dx=(1-ease)*E.dist;
+    cards.forEach(c=>{c.style.transition='none';c.style.transform=p>=1?'':`translateX(${dx}px)`;});
+  }
+  const run=()=>{measure();render();};
+  document.fonts.ready.then(run);run();
+  addEventListener('resize',run);
+  addEventListener('scroll',()=>requestAnimationFrame(render),{passive:true});
+}
+cardTrain('escene','events','.ecards');
+
+
+
+// order panel heading: words fill from faint to solid as the panel scrolls in
+(function(){
+  const h=document.querySelector('.opanel h2');
+  const split=n=>[...n.childNodes].forEach(c=>{
+    if(c.nodeType===3){const f=document.createDocumentFragment();
+      c.textContent.split(/( )/).forEach(t=>{if(!t)return;if(t===' '){f.append(' ');return;}
+        const sp=document.createElement('span');sp.className='w';sp.textContent=t;f.append(sp);});
+      c.replaceWith(f);}
+    else if(c.nodeType===1&&c.tagName!=='BR')split(c);});
+  split(h);
+  const ws=[...h.querySelectorAll('.w')];
+  if(reduce){ws.forEach(w=>w.style.opacity=1);return;}
+  function render(){
+    const r=h.closest('.opanel').getBoundingClientRect(),H=innerHeight,c=r.top+r.height/2;
+    let p=clamp((H*1.1-c)/(H*.38),0,1);   // fills quickly: done when the panel's centre is still a bit below the middle of the screen
+    if(qs.has('o'))p=parseFloat(qs.get('o'));          // test hook
+    const n=ws.length;
+    ws.forEach((w,i)=>{const k=clamp(p*n-i,0,1);w.style.opacity=.18+.82*k;});
+  }
+  render();addEventListener('scroll',()=>requestAnimationFrame(render),{passive:true});addEventListener('resize',render);
+})();
+
+
+
+
+
+// hero heading: line 1 slides in from the left, line 2 from the right
+(function(){
+  const h=document.querySelector('.copy h1');let line=0,i=0;
+  [...h.childNodes].forEach(c=>{if(c.nodeName==='BR'){if(getComputedStyle(c).display!=='none'){line=1;i=0;}return;}if(c.nodeType!==3)return;
+    const f=document.createDocumentFragment();
+    c.textContent.split(/([ \u00a0])/).forEach(t=>{if(!t)return;if(t===' '||t==='\u00a0'){f.append(t);return;}
+      const sp=document.createElement('span');sp.className='hw '+(line?'r':'l');sp.style.setProperty('--i',i++);sp.textContent=t;f.append(sp);});
+    c.replaceWith(f);});
+  // phones: number the lines as they actually wrap on screen, so each line can rise in reading order
+  const lines=()=>{let top=null,ln=-1;h.querySelectorAll('.hw').forEach(s=>{const t=s.offsetTop;if(top===null||Math.abs(t-top)>4){ln++;top=t;}s.style.setProperty('--ln',ln);});};
+  lines();if(document.fonts)document.fonts.ready.then(lines);
+  const qi=new URLSearchParams(location.search).get('it');   // test hook: freeze the intro at this many ms
+  if(qi!==null)document.fonts.ready.then(()=>document.getAnimations().forEach(an=>{an.pause();an.currentTime=+qi;}));
+})();
+
+
+
+// About us: variant switcher (?av=b opens a variant directly)
+(function(){
+  const sec=document.getElementById('about'),bs=[...sec.querySelectorAll('.vsw button')];
+  const set=v=>{sec.dataset.v=v;bs.forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));
+    sec.querySelectorAll('.av-'+v+' .rv').forEach(e=>e.classList.add('in'));count(sec.querySelector('.av-'+v));
+    if(v==='c')document.getElementById('avc').classList.add('in');};
+  bs.forEach(b=>b.addEventListener('click',()=>set(b.dataset.v)));
+  // numbers count up the first time they are seen
+  function count(root){root.querySelectorAll('[data-to]').forEach(b=>{if(b.dataset.done)return;b.dataset.done=1;
+    const to=+b.dataset.to,from=to>1000?to-16:0,t0=performance.now(),d=1400;
+    if(reduce){b.textContent=to;return;}
+    const step=t=>{const k=Math.min(1,(t-t0)/d),e=1-Math.pow(1-k,3);b.textContent=Math.round(from+(to-from)*e);if(k<1)requestAnimationFrame(step);};
+    requestAnimationFrame(step);});}
+  const io2=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){const av=sec.querySelector('.av-'+sec.dataset.v);count(av);if(sec.dataset.v==='c')document.getElementById('avc').classList.add('in');}}),{threshold:.35});
+  io2.observe(sec);
+  const q=qs.get('av');if(q)set(q);
+})();
+
+
+// About us 1: the left column (heading, text, button) is as tall as the numbers column on the right
+(function(){const l=document.querySelector('.av-a .c-l'),r=document.querySelector('.av-a .c-r');if(!l||!r)return;
+  const fit=()=>{l.style.height=innerWidth>900?r.offsetHeight+'px':'';};fit();addEventListener('resize',fit);(document.fonts?document.fonts.ready:Promise.resolve()).then(fit);})();
+
+// About us 1: the photo circle grows a little from the centre as the section scrolls in
+(function(){
+  const sec=document.getElementById('about'),c=sec.querySelector('.av-a .circle');if(!c)return;
+  const fixed=qs.get('gs');
+  function draw(){let p;if(fixed!==null)p=+fixed;else{const r=c.getBoundingClientRect(),H=innerHeight,m=r.top+r.height/2;p=Math.min(1,Math.max(0,(H*1.05-m)/(H*.55)));}
+    if(reduce)p=1;const e=p*p*(3-2*p);c.style.scale=(.45+.55*e).toFixed(4);}
+  addEventListener('scroll',draw,{passive:true});addEventListener('resize',draw);draw();
+})();
+
+// About us 5 (as on pizza-amici): pinned stage; the photo circle grows until it fills the screen,
+// its ring of words turns with the scroll, then the text and numbers appear over the photo
+(function(){
+  const sec=document.getElementById('about'),av=sec.querySelector('.av-h');if(!av)return;
+  const its=[...av.querySelectorAll('.hi')],plate=av.querySelector('.hplate'),ring=av.querySelector('.hring'),txt=ring.querySelector('text'),ov=av.querySelector('.hov');
+  const fixed=qs.get('hp'),R=392;let S=1,s0=.5,mob=false;
+  // final size: the photo is about 1.2 screen heights wide (never wider than ~62% of the screen); start: the whole ring fits
+  function size(){const W=innerWidth,H=innerHeight;mob=W<700;const d=mob?W*.98:Math.min(H*1.2,W*.62);S=d/.96;plate.style.width=plate.style.height=S+'px';s0=Math.min(H*.86,W*.94)/S;if(mob)s0=Math.min(1,s0);}
+  function draw(){
+    if(sec.dataset.v!=='h')return;
+    let p;if(fixed!==null)p=+fixed;else{const r=av.getBoundingClientRect(),run=av.offsetHeight-innerHeight;p=run>0?Math.min(1,Math.max(0,-r.top/run)):1;}
+    if(reduce)p=1;
+    const g=Math.min(1,Math.max(0,(p-.08)/.55)),e=g*g*(3-2*g);
+    plate.style.transform=`translate(-50%,calc(-50% - ${mob?e*14:0}vh)) scale(${s0+(1-s0)*e})`;
+    plate.style.setProperty('--dim',Math.min(1,Math.max(0,(p-.6)/.12)));
+    ring.style.transform=`rotate(${p*-140}deg)`;
+    const o=Math.min(1,Math.max(0,(p-.6)/.12));ov.style.opacity=o>0?1:0;ov.style.pointerEvents=o>.5?'auto':'none';
+    its.forEach((t,i)=>{const k=Math.min(1,Math.max(0,(p-.66-i*.06)/.1));t.style.opacity=k;t.style.transform=`translateY(${(1-k)*24}px)`;});
+  }
+  function fit(){if(!txt||!txt.getComputedTextLength)return;txt.style.fontSize='100px';const L=txt.getComputedTextLength();if(L)txt.style.fontSize=(100*2*Math.PI*R/L*.995)+'px';}
+  (document.fonts?document.fonts.ready:Promise.resolve()).then(fit);
+  size();
+  addEventListener('scroll',draw,{passive:true});addEventListener('resize',()=>{size();draw();});
+  new MutationObserver(()=>{fit();draw();}).observe(sec,{attributes:true,attributeFilter:['data-v']});draw();
+})();
+
+// hero video: plays muted on a loop; the round button pauses and resumes it
+(function(){
+  const v=document.getElementById('hvid'),b=document.getElementById('play');if(!v||!b)return;
+  if(reduce){v.removeAttribute('autoplay');v.pause();}
+  const sync=()=>{const on=!v.paused;b.classList.toggle('is-playing',on);b.setAttribute('aria-label',on?'Pause video':'Play video');b.setAttribute('aria-pressed',String(!on));};
+  b.addEventListener('click',()=>{v.paused?v.play():v.pause();});
+  v.addEventListener('play',sync);v.addEventListener('pause',sync);sync();
+})();
+</script>
+<script src="js/site.js?v=383-close"></script>
+<!--DLG--><dialog class="dlg dish" id="dlg" tabindex="-1" aria-labelledby="dt"><button class="x" type="button" aria-label="Close" data-close><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="dph"></div><div class="dbody"><div><h2 class="display" id="dt"></h2><div class="dtags" id="dn"></div></div><ul class="dfacts"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4l2 1l2 -1"/><path d="M12 2v6.5l3 1.72"/><path d="M17.928 6.268l.134 2.232l1.866 1.232"/><path d="M20.66 7l-5.629 3.25l.01 3.458"/><path d="M19.928 14.268l-1.866 1.232l-.134 2.232"/><path d="M20.66 17l-5.629 -3.25l-2.99 1.738"/><path d="M14 20l-2 -1l-2 1"/><path d="M12 22v-6.5l-3 -1.72"/><path d="M6.072 17.732l-.134 -2.232l-1.866 -1.232"/><path d="M3.34 17l5.629 -3.25l-.01 -3.458"/><path d="M4.072 9.732l1.866 -1.232l.134 -2.232"/><path d="M3.34 7l5.629 3.25l2.99 -1.738"/></svg><b>Frozen</b><span>Blast frozen, no preservatives</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 10.941c2.333 -3.308 .167 -7.823 -1 -8.941c0 3.395 -2.235 5.299 -3.667 6.706c-1.43 1.408 -2.333 3.294 -2.333 5.588c0 3.704 3.134 6.706 7 6.706c3.866 0 7 -3.002 7 -6.706c0 -1.712 -1.232 -4.403 -2.333 -5.588c-2.084 3.353 -3.257 3.353 -4.667 2.235"/></svg><b>Oven</b><span>Heat from frozen, timing on the pack</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 20l10 0"/><path d="M6 6l6 -1l6 1"/><path d="M12 3l0 17"/><path d="M9 12l-3 -6l-3 6a3 3 0 0 0 6 0"/><path d="M21 12l-3 -6l-3 6a3 3 0 0 0 6 0"/></svg><b>Portion</b><span id="dpc">Serves 1</span></li></ul><dl><div id="dingw"><dt>Ingredients (unconfirmed)</dt><dd id="ding"></dd></div><div><dt>Allergens (unconfirmed)</dt><dd>Listed on the pack. Ask us on WhatsApp before you order.</dd></div></dl><div class="dfoot"><p class="dprice display"><span id="dp"></span><small>per person</small></p><button class="pill y fx dadd" type="button" id="dadd">Add to order</button><span class="mstep on dstep" id="dstep" hidden><button class="mminus" type="button" data-dd="-1" aria-label="One less"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button><span class="mq" id="dq" aria-live="polite"></span><button class="madd" type="button" data-dd="1" aria-label="One more"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></span><a class="dcart pill y fx" id="dcart" hidden>Order</a></div></div></dialog><script>
+(function(){const D=[{"t":"Beef Wellington","p":"15.00","note":"","f":"beef-wellington","pc":0,"ing":"Beef fillet, mushroom duxelles, prosciutto, puff pastry, Dijon mustard, egg, thyme"},{"t":"Steak & Ale Pie","p":"7.10","note":"","f":"steak-ale-pie","pc":0,"ing":"Braised beef, ale, onion, carrot, mushrooms, beef stock, shortcrust and puff pastry"},{"t":"Chicken Leek & Mushroom Pie","p":"7.10","note":"","f":"chicken-leek-mushroom-pie","pc":0,"ing":"Chicken thigh, leeks, mushrooms, cream, chicken stock, thyme, puff pastry"},{"t":"Shepherd’s Pie","p":"7.60","note":"","f":"shepherds-pie","pc":0,"ing":"Minced lamb, onion, carrot, peas, tomato, Worcestershire sauce, mashed potato, butter"},{"t":"Grandma’s Chicken Curry","p":"6.50","note":"Gluten-free","f":"grandmas-chicken-curry","pc":0,"ing":"Chicken, onion, tomato, garlic, ginger, curry spices, coconut milk, coriander"},{"t":"Thai Green Chicken Curry","p":"6.80","note":"Gluten-free","f":"thai-green-chicken-curry","pc":0,"ing":"Chicken, green curry paste, coconut milk, green beans, peppers, lime leaf, Thai basil"},{"t":"Beef Ragu Lasagna","p":"7.10","note":"","f":"beef-lasagna","pc":0,"ing":"Beef ragù, tomato, onion, carrot, red wine, pasta sheets, béchamel, Parmesan"},{"t":"Beef Stroganoff","p":"7.40","note":"Gluten-free","f":"beef-stroganoff","pc":0,"ing":"Beef strips, mushrooms, onion, sour cream, paprika, Dijon mustard, parsley"},{"t":"Chilli Con Carne","p":"6.80","note":"Gluten-free","f":"chilli-con-carne","pc":0,"ing":"Minced beef, kidney beans, tomato, onion, peppers, chilli, cumin, smoked paprika"},{"t":"Chicken Pad Thai","p":"6.80","note":"Gluten-free","f":"chicken-pad-thai","pc":0,"ing":"Rice noodles, chicken, egg, bean sprouts, spring onion, tamarind, peanuts, lime"},{"t":"Salmon en Croute","p":"12.50","note":"","f":"salmon-en-croute","pc":0,"ing":"Salmon fillet, spinach, cream cheese, dill, lemon, puff pastry, egg"},{"t":"Fish Pie","p":"6.80","note":"Gluten-free","f":"fish-pie","pc":0,"ing":"Salmon, cod, smoked haddock, prawns, leeks, white sauce, mashed potato, cheddar"},{"t":"Salmon Lasagna","p":"7.20","note":"","f":"salmon-lasagna","pc":0,"ing":"Salmon, spinach, pasta sheets, béchamel, dill, lemon, Parmesan"},{"t":"Thai Green Veggie Curry","p":"6.50","note":"Vegan, gluten-free","f":"thai-green-veggie-curry","pc":0,"ing":"Sweet potato, chickpeas, green beans, peppers, green curry paste, coconut milk, Thai basil"},{"t":"Roasted Vegetable Lasagna","p":"6.80","note":"Vegetarian","f":"roasted-vegetable-lasagna","pc":0,"ing":"Courgette, aubergine, peppers, tomato, spinach, pasta sheets, béchamel, mozzarella"},{"t":"Chilli Sin Carne","p":"6.40","note":"Vegan, gluten-free","f":"chilli-sin-carne","pc":0,"ing":"Black and kidney beans, lentils, tomato, peppers, sweetcorn, chilli, cumin, smoked paprika"},{"t":"Roasted Squash & Beetroot","p":"3.20","note":"Vegan, gluten-free","f":"roasted-squash-beetroot","pc":0,"ing":"Butternut squash, beetroot, red onion, olive oil, rosemary, pumpkin seeds"},{"t":"Champ Mashed Potato","p":"3.60","note":"Vegetarian, gluten-free","f":"champ-mashed-potato","pc":0,"ing":"Potato, spring onion, milk, butter, sea salt"},{"t":"Red Cabbage Braised in Cider","p":"2.80","note":"Vegan, gluten-free","f":"red-cabbage-braised-in-cider","pc":0,"ing":"Red cabbage, apple, cider, onion, brown sugar, cider vinegar, cinnamon, clove"},{"t":"Peas & Leeks, Lemon Herb Butter","p":"3.20","note":"Vegetarian, gluten-free","f":"peas-leeks-lemon-herb-butter","pc":0,"ing":"Garden peas, leeks, butter, lemon zest, mint, parsley"},{"t":"Pilau Rice","p":"2.10","note":"Vegan, gluten-free","f":"pilau-rice","pc":0,"ing":"Basmati rice, onion, cardamom, cumin, bay leaf, turmeric"},{"t":"Savoury Rice","p":"2.10","note":"Vegan, gluten-free","f":"savoury-rice","pc":0,"ing":"Long-grain rice, peppers, peas, sweetcorn, onion, vegetable stock, herbs"},{"t":"Cauliflower Cheese Gratin","p":"3.80","note":"Vegetarian, gluten-free","f":"cauliflower-cheese-gratin","pc":0,"ing":"Cauliflower, cheddar, milk, butter, cornflour, mustard, nutmeg"},{"t":"Greek Salad","p":"8.50","note":"","f":"greek-salad","pc":0,"ing":"Tomato, cucumber, red onion, peppers, Kalamata olives, feta, oregano, olive oil"},{"t":"Thai Prawn Noodle Salad","p":"10.00","note":"","f":"thai-prawn-noodle-salad","pc":0,"ing":"Prawns, rice noodles, carrot, cucumber, red cabbage, herbs, peanuts, lime and chilli dressing"},{"t":"Deli Delight Salad","p":"10.00","note":"","f":"deli-delight-salad","pc":0,"ing":"Mixed leaves, ham, salami, cheese, egg, cherry tomatoes, olives, croutons, honey mustard dressing"},{"t":"Prawn & Avocado Salad","p":"10.00","note":"","f":"prawn-avocado-salad","pc":0,"ing":"Prawns, avocado, mixed leaves, cherry tomatoes, cucumber, Marie Rose sauce, lemon"},{"t":"Mixed Salad","p":"7.50","note":"","f":"mixed-salad","pc":0,"ing":"Mixed leaves, tomato, cucumber, carrot, red onion, sweetcorn, vinaigrette"},{"t":"Chickpea Salad","p":"8.50","note":"","f":"chickpea-salad","pc":0,"ing":"Chickpeas, cucumber, tomato, red onion, peppers, parsley, lemon and olive oil dressing"},{"t":"Cheddar & Bacon Quiche","p":"8.00","note":"","f":"cheddar-bacon-quiche","pc":2,"ing":"Shortcrust pastry, smoked bacon, mature cheddar, eggs, cream, onion"},{"t":"Goats Cheese & Onion Chutney Quiche","p":"8.00","note":"","f":"goats-cheese-onion-chutney-quiche","pc":2,"ing":"Shortcrust pastry, goats cheese, red onion chutney, eggs, cream, thyme"},{"t":"Pork Pie","p":"4.00","note":"","f":"pork-pie","pc":0,"ing":"Seasoned pork, hot water crust pastry, pork jelly, sage, white pepper"},{"t":"Sausage Rolls","p":"4.00","note":"","f":"sausage-rolls","pc":4,"ing":"Pork sausage meat, onion, sage, puff pastry, egg"},{"t":"Pork Spring Rolls","p":"4.00","note":"","f":"pork-spring-rolls","pc":2,"ing":"Minced pork, cabbage, carrot, bean sprouts, glass noodles, soy, spring roll pastry"},{"t":"Apple & Ginger Crumble","p":"5.20","note":"Vegetarian, gluten-free","f":"apple-crumble","pc":0,"ing":"Bramley apples, stem ginger, brown sugar, cinnamon, gluten-free oats, butter, ground almonds"},{"t":"Berry Bread & Butter Pudding","p":"4.80","note":"Vegetarian","f":"bread-butter-pudding","pc":0,"ing":"Brioche, mixed berries, eggs, milk, cream, sugar, vanilla"},{"t":"Triple Chocolate Brownie","p":"5.00","note":"","f":"triple-chocolate-brownie","pc":2,"ing":"Dark, milk and white chocolate, butter, sugar, eggs, flour, cocoa"},{"t":"Steak & Ale Pie","p":"7.10","note":"","f":"steak-ale-pie","pc":0,"ing":"Braised beef, ale, onion, carrot, mushrooms, beef stock, shortcrust and puff pastry"},{"t":"Fish Pie","p":"6.80","note":"Gluten-free","f":"~fish","pc":0,"ing":"Salmon, cod, smoked haddock, prawns, leeks, white sauce, mashed potato, cheddar"}];
+function dcartFill(ids,cart,D){const c=document.getElementById('dcart');if(!c)return;let t=0,q=0;ids.forEach(i=>{t+=cart[i]*parseFloat(D[i].p);q+=cart[i];});
+  c.setAttribute('aria-label','Order: '+q+(q===1?' portion, ':' portions, ')+'€'+t.toFixed(2));}
+function dfly(i,D,from){const dl=document.getElementById('dlg'),c=document.getElementById('dcart');if(!c||c.hidden||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const d=D[i],ph=dl.querySelector('.dph');let a=ph.getBoundingClientRect();if(a.bottom<40||d.f[0]==='~')a=from.getBoundingClientRect();
+  const t=c,b=t.getBoundingClientRect(),s=Math.min(a.width,a.height,120);
+  const bump=()=>{c.animate([{transform:'scale(1)'},{transform:'scale(1.1)'},{transform:'scale(1)'}],{duration:320,easing:'cubic-bezier(.3,1.6,.5,1)'});
+    const p=document.createElement('span');p.className='dpop';p.textContent='+1';c.appendChild(p);p.animate([{opacity:0,translate:'0 6px'},{opacity:1,translate:'0 -10px',offset:.3},{opacity:0,translate:'0 -26px'}],{duration:800,easing:'ease-out'}).onfinish=()=>p.remove();};
+  if(d.f[0]==='~'){bump();return;}
+  const f=document.createElement('img');f.src='img/menu/'+d.f+'.jpg';f.className='flyer';
+  Object.assign(f.style,{left:a.left+a.width/2-s/2+'px',top:a.top+a.height/2-s/2+'px',width:s+'px',height:s+'px'});dl.appendChild(f);
+  const dx=b.left+b.width/2-(a.left+a.width/2),dy=b.top+b.height/2-(a.top+a.height/2);
+  f.animate([{transform:'translate(0,0) scale(1)'},{transform:'translate('+dx*.5+'px,'+(dy*.5-60)+'px) scale(.6)',offset:.5},{transform:'translate('+dx+'px,'+dy+'px) scale('+(34/s)+')',opacity:.5}],{duration:560,easing:'cubic-bezier(.45,0,.25,1)'}).onfinish=()=>{f.remove();bump();};}
+const dlg=document.getElementById('dlg');if(!dlg)return;let cart={},ord=[],cur=-1;
+try{cart=JSON.parse(localStorage.getItem('fah-order'))||{};ord=JSON.parse(localStorage.getItem('fah-ord'))||[];}catch(e){}
+const save=()=>{try{localStorage.setItem('fah-order',JSON.stringify(cart));localStorage.setItem('fah-ord',JSON.stringify(ord))}catch(e){}};
+const $=id=>document.getElementById(id);
+function sync(){const q=cart[cur]||0;$('dadd').hidden=!!q;$('dstep').hidden=!q;$('dcart').hidden=!q;dcartFill(ord,cart,D);$('dq').textContent=q||'';
+  $('dstep').querySelectorAll('button').forEach(b=>b.setAttribute('aria-label',(b.dataset.dd>0?'One more ':'One less ')+D[cur].t+(q?', '+q+' in order':'')));}
+function setq(q){const i=String(cur);if(q<1){delete cart[i];ord=ord.filter(x=>x!==i);}else{cart[i]=q;if(!ord.includes(i))ord.push(i);}save();sync();}
+function open(i){const d=D[cur=i];dlg.querySelector('.dph').style.backgroundImage=d.f[0]==='~'?'none':'url(img/menu/'+d.f+'.jpg)';
+  $('dt').textContent=d.t;$('dp').textContent='€'+d.p;
+  $('dn').innerHTML=d.note?d.note.split(', ').map(x=>'<span>'+x[0].toUpperCase()+x.slice(1)+'</span>').join(''):'';
+  $('dpc').textContent=d.pc?d.pc+' pieces':'Serves 1';$('ding').textContent=d.ing;$('dingw').hidden=!d.ing;sync();dlg.showModal();}
+document.querySelectorAll('.meals .card[data-dish]').forEach(c=>c.addEventListener('click',e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.button!==0)return;e.preventDefault();open(+c.dataset.dish);}));
+dlg.addEventListener('click',e=>{if(e.target===dlg||e.target.closest('[data-close]'))dlg.close();});
+$('dadd').addEventListener('click',e=>{setq(1);dfly(cur,D,e.currentTarget);$('dstep').querySelector('[data-dd="1"]').focus();});
+$('dstep').addEventListener('click',e=>{const b=e.target.closest('[data-dd]');if(!b)return;setq((cart[cur]||0)+ +b.dataset.dd);if(+b.dataset.dd>0)dfly(cur,D,b);if(!cart[cur])$('dadd').focus();});
+})();
+</script><!--/DLG-->
+<script>document.querySelectorAll('a[data-dish]').forEach(a=>a.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();a.click();}}));</script>
+</body>
+</html>
